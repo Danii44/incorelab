@@ -1,10 +1,11 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { pageMeta } from "@/lib/site";
 import { projectsData } from "@/data/projects";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -31,15 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) return { title: "Project Not Found" };
 
-  return {
-    title: `${project.name} | ${project.projectType === "demo" ? "Original Demo" : "Case Study"}`,
-    description: project.headline,
-    openGraph: {
-      title: `${project.name} | incorelab`,
-      description: project.headline,
-      images: [{ url: project.heroImage }],
-    },
-  };
+  return pageMeta(`/work/${project.slug}`,
+    `${project.name} | ${project.projectType === "demo" ? "Original Demo" : "Case Study"}`,
+    project.headline, project.heroImage);
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -49,6 +44,8 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!project) {
     notFound();
   }
+
+  if (slug !== project.slug) permanentRedirect(`/work/${project.slug}`);
 
   const nextProject =
     projectsData.find((p) => p.slug === project.nextSlug || p.aliases?.includes(project.nextSlug)) ||
@@ -242,7 +239,7 @@ export default async function CaseStudyPage({ params }: Props) {
               size="sm"
               withArrow
             >
-              {project.projectType === "demo" ? "Open demo" : "Launch Live Preview"}
+              Open demo
             </Button>
           )}
         </div>

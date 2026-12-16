@@ -1,0 +1,95 @@
+.store-demo { min-width: 0; font-family: var(--font-display); }
+.shoe-card {
+  --dark: #16151e;
+  --pad: clamp(1rem, 2vw, 2rem);
+  display: grid;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  color: var(--dark);
+  background-image: radial-gradient(ellipse at 70% 5%, #ffffffa0, transparent 75%);
+  transition: background-color .38s;
+}
+.shoe-bar, .shoe-row, .shoe-turn, .shoe-swatches, .shoe-sizes, .demo-switch, .bag-quantity {
+  display: flex; align-items: center;
+}
+.shoe-card button, .shoe-swatches span, .demo-switch button {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+}
+.shoe-bar, .shoe-row, .shoe-sizes { justify-content: space-between; }
+.shoe-bar { padding: .9rem var(--pad) 0; }
+.shoe-bar strong { font-weight: 650; font-size: 1.22rem; letter-spacing: -.05em; }
+.shoe-bar small { font: 500 .78rem var(--font-display); letter-spacing: 0; margin-left: .5rem; }
+.shoe-bar button { gap: .55rem; padding: 0 1rem; border-radius: 2rem; background: #ffffff94; }
+.shoe-stage {
+  position: relative; height: clamp(250px, 23vw, 370px); margin-bottom: 2.6rem;
+}
+.shoe-stage canvas, .shoe-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.shoe-stage canvas { touch-action: pan-y; cursor: grab; transition: opacity .25s; }
+.shoe-stage canvas:active { cursor: grabbing; }
+.shoe-stage::before {
+  content:""; position: absolute; bottom: 2%; width: 58%; height: 10%; left: 21%; border-radius: 100%;
+  background: #24192d50; filter: blur(12px); transform: skewX(-34deg);
+}
+.shoe-turn {
+  gap: .45rem; font-size: .81rem; position: absolute; inset: auto 0 -2.5rem; justify-content: center;
+}
+.shoe-turn button, .shoe-swatches button, .demo-bag button:not(.shoe-action) { min-width: 44px; border-radius: 2rem; }
+.shoe-turn button:hover, .demo-bag button:not(.shoe-action):hover { background: #ffffff75; }
+.shoe-options {
+  display: grid; gap: .75rem; margin: .55rem; padding: 1.2rem var(--pad);
+  background: #ffffffec; border-radius: 1.1rem;
+}
+.shoe-row strong { font-size: clamp(1.25rem, 1.8vw, 1.68rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.22; display: block; }
+.shoe-row span { font-size: .92rem; }
+.shoe-swatches span { width: 29px; min-height: 29px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0002; }
+.shoe-swatches [aria-pressed=true] span { outline: 1.5px solid; outline-offset: 3px; }
+.shoe-sizes { gap: .34rem; font-size: .94rem; }
+.shoe-sizes button { flex: 1; border: 1px solid #19161f25; border-radius: .55rem; }
+.shoe-sizes button:hover { border-color: currentColor; }
+.shoe-sizes [aria-pressed=true], .shoe-action { background: var(--dark); color: white; }
+.shoe-card .shoe-action { min-height: 49px; border-radius: 2rem; gap: .8rem; font-weight: 550; }
+.shoe-action:hover { background: #4935ab; }
+.demo-switch { font-size: .88rem; gap: 0 1.1rem; flex-wrap: wrap; margin: .55rem .35rem 0; color: var(--muted); }
+.demo-switch button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 -2px var(--ink-accent); }
+.demo-switch small { font-size: .71rem; margin-left: auto; }
+.demo-switch a, .demo-bag a { text-decoration: underline; text-underline-offset: 3px; }
+.demo-bag {
+  position: fixed; inset: 0 0 0 auto; max-width: 100%; width: 440px; height: 100dvh; max-height: none;
+  margin: 0; background: #f8f8fc; color: var(--dark); overscroll-behavior: contain;
+}
+.demo-bag::backdrop { background: #100f2099; }
+.demo-bag > div { display: grid; gap: 1.4rem; padding: clamp(1rem,4vw,2rem); }
+.demo-bag a { text-align: center; padding: .4rem; }
+.bag-item { display: grid; grid-template-columns: 25% 1fr; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #16151e20; }
+.bag-item img { background: #e9e8f1; border-radius: .75rem; width: 100%; }
+.bag-item select { padding: .5rem .3rem; }
+.bag-item .shoe-row { font-size: .9rem; }
+.bag-item .shoe-row:first-of-type button { text-decoration: underline; }
+.bag-quantity { background: #e9e8f1; border-radius: 2rem; }
+body:has(.demo-bag[open]) { overflow: hidden; }
+body.has-custom-cursor .demo-bag { cursor: auto; }
+body.has-custom-cursor .demo-bag :is(button,a,select) { cursor: pointer !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-bag[open] { animation: show-bag .32s cubic-bezier(.18,.72,.27,1); }
+  @keyframes show-bag { from { transform: translateX(100%); } }
+}
+@media (min-width: 961px) and (max-height: 840px) {
+  .shop-page:has(.shoe-card) { padding-top: 7rem; }
+  .shoe-stage { height: clamp(218px, 34vh, 285px); }
+  .shoe-options { gap: .6rem; padding-block: .85rem; }
+  .shoe-bar { padding-top: .65rem; }
+}
+@media (max-width: 530px) {
+  .shoe-stage { height: clamp(192px, 58vw, 265px); }
+  .shoe-options { padding: 1rem .75rem; }
+  .demo-switch small { width: 100%; margin-top: .6rem; }
+  .shoe-row strong { font-size: 1.15rem; }
+  .shoe-sizes { gap: .2rem; }
+}
+@media (max-width: 374px) {
+  .shoe-options > .shoe-row { flex-wrap: wrap; }
+  .shoe-bar small { display: block; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shoe-card, .shoe-stage canvas { transition: none; }
+}

@@ -1,0 +1,81 @@
+.shop-page { padding-top: clamp(7rem, 10vw, 10rem); padding-bottom: 2rem; }
+.shop-hero, .shop-split { display:grid; align-items:center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6%; }
+.shop-hero { padding-bottom: clamp(4rem, 7vw, 7rem); }
+.shop-nav, .shop-actions, .shop-cta, .shop-proof, .shop-page summary, .shop-check { display:flex; align-items:center; }
+.shop-nav { gap: clamp(.9rem, 2vw, 2rem); margin-bottom:clamp(1.6rem, 3.7vw, 3.6rem); }
+.shop-nav a { color:var(--muted); font:500 .94rem/2.9 var(--font-display); border-bottom:2px solid transparent; }
+.shop-nav a:is(:hover,[aria-current]) { color:var(--text); border-color:var(--ink-accent); }
+.shop-page :is(h1,h2,h3) { font-family:var(--font-display); letter-spacing:-.055em; text-wrap:balance; font-weight:560; }
+.shop-page h1 { font-size:clamp(3rem,5.6vw,5.48rem); line-height:1.01; }
+.shop-page h1 span { display:block; }
+.shop-page :is(h1,h2) span { color:var(--ink-accent); }
+.shop-page p { max-width:51ch; color:var(--muted); line-height:1.6; text-wrap:pretty; }
+.shop-hero p,.shop-split > div:first-child p { margin:1.6rem 0; font-size:clamp(1rem,1.4vw,1.26rem); letter-spacing:-.02em; }
+.shop-actions { gap:1rem 1.8rem; flex-wrap:wrap; margin-top:2.2rem; }
+.shop-cta { justify-content:center; gap:1.2rem; background:var(--text); color:var(--bg); font:600 1rem/1.35 var(--font-display); border-radius:5rem; min-height:56px; padding:1rem 1.65rem; transition:background .2s; }
+.shop-cta:hover { background:var(--ink-accent); }
+.shop-cta:disabled { opacity:.7; }
+.shop-film {
+  isolation:isolate; overflow:hidden; position:relative; display:grid; place-items:center;
+  height:clamp(525px,46vw,690px); border-radius:1.4rem; color:#151020;
+  background:radial-gradient(ellipse at 6% 4%,#f4eeff 0%,transparent 58%),linear-gradient(138deg,#c7c1ff,#9186f1 68%,#b59dff);
+}
+.shop-film::before {
+  position:absolute; content:""; width:140%; height:35%; left:-15%; bottom:-3%;
+  background:linear-gradient(165deg,transparent 40%,#5032ab80 50%,#f6e9ff94 62%,#7550b41c); filter:blur(24px);
+}
+.shop-device {
+  height:84%; aspect-ratio:.51; padding:clamp(6px,.6vw,10px); background:#070709;
+  border:2px solid #585360; border-radius:16% / 8%; position:absolute;
+  box-shadow:0 0 0 2px #252131, -3px 3px 0 2px #655e7b,-18px 30px 35px #27135466,-45px 65px 68px #36206c55;
+  transform:perspective(1300px) rotateY(-10deg) rotateZ(8deg);
+}
+.shop-device::after { content:""; position:absolute; left:35%; top:3.1%; width:30%; height:3.1%; background:#000; border-radius:20px; }
+.shop-device video { border-radius:14% / 7%; width:100%; height:100%; object-fit:cover; }
+.shop-film figcaption { font:500 .75rem/1.2 var(--font-mono); text-transform:uppercase; position:absolute; left:1.6rem; bottom:1.6rem; }
+.shop-film button { position:absolute; bottom:1.1rem; right:1.1rem; width:48px; height:48px; border-radius:50%; background:#fffe; display:grid; place-items:center; }
+.shop-part { border-top:1px solid var(--border); padding-block:clamp(3rem,6vw,6rem); scroll-margin-top:72px; }
+.shop-page h2 { font-size:clamp(2.35rem,4.2vw,4.2rem); line-height:1.05; }
+.shop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(2rem,4vw,4rem); margin-block:3rem; }
+.shop-rule { display:flex; align-items:center; gap:1rem; font:500 .8rem var(--font-mono); margin-bottom:1.2rem; color:var(--ink-accent); }
+.shop-rule::after { content:""; height:1px; background:var(--border); flex:1; }
+.shop-page h3 { font-size:clamp(1.35rem,2vw,2rem); letter-spacing:-.035em; margin-bottom:.6rem; line-height:1.17; }
+.shop-proof { justify-content:space-between; gap:2rem; border-radius:1.25rem; padding:clamp(1.4rem,3vw,3rem); background:color-mix(in srgb,var(--accent) 9%,var(--surface)); }
+.shop-proof p { max-width:65ch; color:var(--text); }
+.shop-split { align-items:start; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); }
+.shop-form { scroll-margin-top:120px; display:grid; gap:1.2rem; padding:clamp(1.3rem,3vw,2.6rem); background:var(--surface); border-radius:1.25rem; border:1px solid var(--border); }
+.shop-form p { font-size:.94rem; }
+.shop-form a { text-decoration:underline; }
+.shop-form label { font-size:.94rem; font-weight:500; }
+.shop-form :is(input:not([type=checkbox],[hidden]),textarea) { display:block; width:100%; background:var(--bg); color:var(--text); margin-top:.5rem; border:1px solid var(--border); padding:.85rem; font:400 1rem/1.4 var(--font-body); border-radius:.7rem; }
+.shop-form :is(input,textarea):focus-visible { outline:2px solid var(--ink-accent); }
+.shop-fields { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.shop-check { gap:.8rem; min-height:44px; }
+.shop-check input { width:20px; height:20px; accent-color:var(--ink-accent); }
+.shop-form [role=alert] { color:var(--ink-accent); font-weight:600; }
+.shop-page details { border-bottom:1px solid var(--border); }
+.shop-page summary { justify-content:space-between; gap:1rem; padding:1.45rem 0; list-style:none; cursor:pointer; font:550 clamp(1.12rem,1.65vw,1.42rem)/1.35 var(--font-display); letter-spacing:-.02em; }
+.shop-page summary::-webkit-details-marker { display:none; }
+.shop-page summary svg { flex:none; }
+.shop-page details[open] svg { transform:rotate(45deg); }
+.shop-page details p { margin-bottom:1.5rem; max-width:63ch; }
+@media(max-width:960px) {
+  .shop-hero,.shop-split,.shop-grid { grid-template-columns: minmax(0,1fr); gap:2rem; }
+  .shop-page h1 { font-size:clamp(2.5rem,8.8vw,4.8rem); }
+  .shop-actions { margin-top:1.5rem; }
+  .shop-proof { flex-direction:column; align-items:start; }
+  .shop-film { height:clamp(465px,115vw,620px); }
+  .shop-page p { max-width:60ch; }
+}
+@media(max-width:580px) {
+  .shop-fields { grid-template-columns:1fr; }
+  .shop-device { height:77%; top:7%; }
+  .shop-film figcaption { left:1rem; bottom:1.1rem; font-size:.7rem; }
+  .shop-film button { bottom:.55rem; right:.55rem; width:44px; height:44px; }
+  .shop-actions { gap:.6rem 1rem; }
+  .shop-nav a { font-size:.875rem; min-height:44px; }
+  .shop-actions a { font-size:.93rem; }
+  .shop-page h1 { overflow-wrap:anywhere; }
+  .shop-actions .studio-link { font-size:.9rem; }
+  .shop-cta { padding:.9rem 1.15rem; min-height:50px; gap:.5rem; }
+}

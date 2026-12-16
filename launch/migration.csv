@@ -1,0 +1,33 @@
+﻿Current WordPress URL,HTTP at review,Sitemap,Proposed action (not applied),Proposed destination or path to retain,Before launch
+https://incorelab.com/influencer-marketing-trends-2026-what-you-need-know/,200,post-sitemap.xml,Review blog content,/influencer-marketing-trends-2026-what-you-need-know/,No new blog route. Check visits and backlinks. Preserve useful content at the same path or map to an equivalent article.
+https://incorelab.com/top-10-ai-influencers/,200,post-sitemap.xml,Review blog content,/top-10-ai-influencers/,No new blog route. Check visits and backlinks. Preserve useful content at the same path or map to an equivalent article.
+https://incorelab.com/it-industry-key-strategies-for-business-growth/,200,post-sitemap.xml,Review blog content,/it-industry-key-strategies-for-business-growth/,No new blog route. Check visits and backlinks. Preserve useful content at the same path or map to an equivalent article.
+https://incorelab.com/,200,page-sitemap.xml,Keep,/,"Verify canonical, navigation and analytics at cutover."
+https://incorelab.com/portfolio/,200,page-sitemap.xml,308 permanent redirect,/work,Verify content match and test both slash variants. Target must return 200 in one hop.
+https://incorelab.com/contact-us/,200,page-sitemap.xml,308 permanent redirect,/contact,Verify content match and test both slash variants. Target must return 200 in one hop.
+https://incorelab.com/about-us/,200,page-sitemap.xml,308 permanent redirect,/about,Verify content match and test both slash variants. Target must return 200 in one hop.
+https://incorelab.com/our-services/,200,page-sitemap.xml,308 permanent redirect,/services,Verify content match and test both slash variants. Target must return 200 in one hop.
+https://incorelab.com/blog/,200,page-sitemap.xml,Review blog content,/blog/,No new blog route. Check visits and backlinks. Preserve useful content at the same path or map to an equivalent article.
+https://incorelab.com/tf-header/header-1/,200,tf-header-sitemap.xml,Retire,,WordPress template or archive. Check traffic and links before returning 404 or 410.
+https://incorelab.com/tf-footer/footer-1/,200,tf-footer-sitemap.xml,Retire,,WordPress template or archive. Check traffic and links before returning 404 or 410.
+https://incorelab.com/our-services/augmented-reality-development/,200,services-sitemap.xml,Rebuilt,/our-services/augmented-reality-development,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/social-media-marketing-smm/,200,services-sitemap.xml,Rebuilt,/our-services/social-media-marketing-smm,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/artificial-intelligence/,200,services-sitemap.xml,Rebuilt,/our-services/artificial-intelligence,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/digital-branding/,200,services-sitemap.xml,Rebuilt,/our-services/digital-branding,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/software-solution/,200,services-sitemap.xml,Rebuilt,/our-services/software-solution,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/ui-ux-design/,200,services-sitemap.xml,Rebuilt,/our-services/ui-ux-design,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/e-commerce-websites/,200,services-sitemap.xml,Rebuilt,/our-services/e-commerce-websites,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/mobile-app-development/,200,services-sitemap.xml,Rebuilt,/our-services/mobile-app-development,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/our-services/web-development/,200,services-sitemap.xml,Rebuilt,/our-services/web-development,"Same topic, new copy. Confirm scope and compare the original content before cutover."
+https://incorelab.com/portfolio/fast-food-website/,200,projects-sitemap.xml,Review project,/portfolio/fast-food-website/,Match to the exact client project and verify publication rights. Keep a useful case study or retire if no equivalent exists.
+https://incorelab.com/portfolio/house-renovation/,200,projects-sitemap.xml,Review project,/portfolio/house-renovation/,Match to the exact client project and verify publication rights. Keep a useful case study or retire if no equivalent exists.
+https://incorelab.com/portfolio/ai-image-generator-website/,200,projects-sitemap.xml,Review project,/portfolio/ai-image-generator-website/,Match to the exact client project and verify publication rights. Keep a useful case study or retire if no equivalent exists.
+https://incorelab.com/tf-header/,200,post-archive-sitemap.xml,Retire,,WordPress template or archive. Check traffic and links before returning 404 or 410.
+https://incorelab.com/tf-footer/,200,post-archive-sitemap.xml,Retire,,WordPress template or archive. Check traffic and links before returning 404 or 410.
+https://incorelab.com/category/artificial-intelligence/,200,category-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/category/digital-marketing/,200,category-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/category/digital-strategy/,200,category-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/tag/agency/,200,post_tag-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/tag/digital-agency/,200,post_tag-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/tag/marketing/,200,post_tag-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.
+https://incorelab.com/tag/technology/,200,post_tag-sitemap.xml,Review archive,,Check Search Console. Keep useful listings or retire if no equivalent exists.

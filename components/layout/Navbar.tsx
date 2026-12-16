@@ -77,31 +77,38 @@ export function Navbar() {
           isVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <div className="mx-auto px-5 sm:px-8 md:px-12 lg:px-16 pt-5 pb-4">
+        <div className="mx-auto px-3 min-[25rem]:px-5 sm:px-8 md:px-4 min-[55rem]:px-8 min-[70rem]:px-16 pt-5 pb-4">
           <nav
             aria-label="Main Navigation"
-            className={`flex items-center justify-between rounded-full px-5 py-3 transition-all duration-300 ${
+            className={`flex items-center justify-between rounded-full px-2 min-[25rem]:px-5 md:max-[64rem]:px-2 py-3 transition-all duration-300 ${
               isScrolled
                 ? "border border-border/80 bg-surface/75 backdrop-blur-xl shadow-lg shadow-black/5"
                 : "bg-transparent"
             }`}
           >
             {/* Official Logo */}
-            <div className="flex items-center">
+            <div className="flex shrink-0 items-center">
               <Link
                 href="/"
                 className="group relative flex items-center gap-2 focus-visible:outline-none"
                 data-cursor-pointer
                 aria-label="incorelab home"
               >
-                <div className="relative flex items-center justify-center rounded-xl bg-[#0E0E10] px-3.5 py-1.5 border border-white/10 shadow-sm transition-all duration-300 group-hover:border-accent/40 group-hover:shadow-[0_0_25px_rgba(122,125,248,0.3)]">
+                <div className="relative flex items-center justify-center rounded-xl bg-[#0E0E10] px-3.5 max-[500px]:px-0.5 min-[58rem]:max-[68rem]:px-0.5 py-1.5 border border-white/10 shadow-sm transition-all duration-300 group-hover:border-accent/40 group-hover:shadow-[0_0_25px_rgba(122,125,248,0.3)]">
+                  <Image
+                    src="/icon.png"
+                    alt="incorelab"
+                    width={26}
+                    height={26}
+                    className="hidden h-6 w-6 max-[500px]:block min-[58rem]:max-[68rem]:block md:h-7 md:w-7"
+                  />
                   <Image
                     src="/logo/incorelab-logo.png"
                     alt="incorelab"
                     width={130}
                     height={28}
                     style={{ width: "auto" }}
-                    className="h-6 sm:h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="h-6 sm:h-7 w-auto max-[500px]:hidden min-[58rem]:max-[68rem]:hidden object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                     priority
                   />
                 </div>
@@ -109,14 +116,14 @@ export function Navbar() {
             </div>
 
             {/* Desktop Center Links */}
-            <div className="hidden md:flex items-center gap-1 rounded-full border border-border/50 bg-surface/40 p-1.5 backdrop-blur-md">
+            <div className="hidden min-[58rem]:flex items-center gap-1 rounded-full border border-border/50 bg-surface/40 p-1.5 backdrop-blur-md">
               {navLinks.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
                 return (
                   <MagneticWrapper key={link.href} strength={0.2}>
                     <Link
                       href={link.href}
-                      className={`relative px-4 py-1.5 font-mono-custom text-xs font-medium tracking-wider transition-colors duration-200 rounded-full ${
+                      className={`relative px-4 md:max-[76rem]:px-1.5 py-1.5 font-mono-custom text-xs font-medium tracking-wider transition-colors duration-200 rounded-full ${
                         isActive
                           ? "text-text font-bold"
                           : "text-muted hover:text-text"
@@ -138,7 +145,7 @@ export function Navbar() {
             </div>
 
             {/* Desktop Right Actions: Currency & Language Switcher + Theme Toggle + CTA */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden min-[58rem]:flex items-center gap-3 md:max-[68rem]:gap-2 whitespace-nowrap">
               <LocaleSwitcher />
               <ThemeToggle />
               <Button href="/contact" variant="pill" size="sm" withArrow>
@@ -147,7 +154,7 @@ export function Navbar() {
             </div>
 
             {/* Mobile Actions */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 max-[355px]:gap-1 max-[355px]:[&_button]:px-1.5 min-[58rem]:hidden">
               <LocaleSwitcher />
               <ThemeToggle />
               <button
@@ -176,10 +183,11 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-bg/95 backdrop-blur-2xl px-6 pt-28 pb-10 md:hidden"
+            data-lenis-prevent
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-7 overflow-y-auto bg-bg/95 backdrop-blur-2xl px-6 pt-28 pb-10 min-[58rem]:hidden"
           >
             {/* Navigation Links */}
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               <span className="font-mono-custom text-xs text-muted tracking-widest uppercase">
                 {t.nav.menu}
               </span>

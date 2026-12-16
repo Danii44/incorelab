@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { faqData } from "@/data/faq";
-import { Plus, Minus, HelpCircle } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function FaqSection() {
@@ -17,24 +17,13 @@ export function FaqSection() {
   };
 
   return (
-    <Section id="faq" className="relative border-b border-border bg-surface/30">
+    <Section id="faq" className="studio-section">
       <Container size="fluid">
-        {/* Header */}
-        <div className="mb-14 sm:mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-border pb-8">
+        <div className="studio-heading">
           <div>
-            <div className="flex items-center gap-2 font-mono-custom text-xs text-muted mb-4">
-              <HelpCircle className="h-4 w-4 text-accent" />
-              <span className="text-accent font-bold">FAQ //</span>
-              <span>HELPFUL ANSWERS</span>
-            </div>
-            <h2 className="font-display headline-large text-text font-bold uppercase tracking-tight">
-              Frequently Asked<span className="text-accent">.</span>
-            </h2>
+            <div className="studio-index"><span>06 /</span> FAQ</div>
+            <h2 className="studio-title">Common questions<span>.</span></h2>
           </div>
-
-          <p className="max-w-md font-body text-sm text-muted">
-            Direct, candid answers about how we work, what we charge, timelines, and technical standards.
-          </p>
         </div>
 
         {/* Accordion Questions List */}
@@ -51,8 +40,9 @@ export function FaqSection() {
                 <button
                   type="button"
                   onClick={() => handleToggle(idx)}
-                  className="flex w-full items-center justify-between py-6 sm:py-8 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="flex w-full items-center justify-between py-5 sm:py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                   data-cursor-pointer
                 >
                   <div className="flex items-start sm:items-baseline gap-4 sm:gap-8 pr-4">
@@ -60,10 +50,10 @@ export function FaqSection() {
                       {(idx + 1).toString().padStart(2, "0")}
                     </span>
                     <div>
-                      <span className="font-mono-custom text-[10px] text-muted uppercase tracking-wider block mb-1">
+                      <span className="font-mono-custom text-xs text-muted uppercase tracking-wider block mb-1">
                         {item.category}
                       </span>
-                      <h3 className="font-display text-lg sm:text-xl md:text-2xl font-bold text-text hover:text-accent transition-colors">
+                      <h3 className="font-display text-lg sm:text-xl md:text-2xl font-semibold text-text hover:text-accent transition-colors">
                         {item.question}
                       </h3>
                     </div>
@@ -78,23 +68,18 @@ export function FaqSection() {
                   </div>
                 </button>
 
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      animate={reducedMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                      exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-8 pt-2 pl-8 sm:pl-16 pr-4 sm:pr-12">
-                        <p className="font-body text-sm sm:text-base text-text/85 leading-relaxed max-w-4xl">
-                          {item.answer}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  id={`faq-answer-${idx}`}
+                  aria-hidden={!isOpen}
+                  initial={false}
+                  animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.28 }}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-8 pt-2 pl-8 sm:pl-12 pr-4 sm:pr-12 font-body text-base sm:text-lg text-text/85 leading-relaxed max-w-4xl">
+                    {item.answer}
+                  </p>
+                </motion.div>
               </div>
             );
           })}

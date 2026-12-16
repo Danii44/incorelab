@@ -1,42 +1,12 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { origin } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/demos/", "/project-demos/"],
-      },
-      {
-        userAgent: [
-          "Googlebot",
-          "Google-InspectionTool",
-          "Bingbot",
-          "Applebot",
-          "DuckDuckBot",
-          "YandexBot",
-          "Baiduspider",
-        ],
-        allow: "/",
-        disallow: ["/api/", "/demos/", "/project-demos/"],
-      },
-      // AI Answer Engines & Generative Search Crawlers (AEO / GEO)
-      {
-        userAgent: [
-          "GPTBot",
-          "OAI-SearchBot",
-          "PerplexityBot",
-          "ClaudeBot",
-          "anthropic-ai",
-          "CCBot",
-          "cohere-ai",
-        ],
-        allow: "/",
-        disallow: ["/api/", "/demos/", "/project-demos/"],
-      },
-    ],
-    sitemap: "https://incorelab.com/sitemap.xml",
-    host: "https://incorelab.com",
+    rules: {
+      userAgent: ["*", "OAI-SearchBot", "Googlebot", "Bingbot", "PerplexityBot"],
+      allow: "/", disallow: ["/api/", "/demos/", "/project-demos/"],
+    },
+    sitemap: origin + "/sitemap.xml",
   };
 }

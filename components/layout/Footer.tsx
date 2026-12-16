@@ -23,7 +23,7 @@ export function Footer() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      // Fallback
+      window.location.href = `mailto:${email}`;
     }
   };
 
@@ -32,81 +32,53 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-border bg-surface/30 pt-20 pb-12 overflow-hidden">
+    <footer className="relative border-t border-border bg-surface/30 pt-16 sm:pt-24 pb-10 overflow-hidden">
       <Container size="fluid">
-        {/* Massive Headline Section with Circular Magnetic Button */}
-        <div className="relative pb-16 sm:pb-24 border-b border-border">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-            <div>
-              <div className="mb-6 inline-block">
-                <div className="relative flex items-center justify-center rounded-xl bg-[#0E0E10] px-4 py-2 border border-white/10 shadow-md">
-                  <Image
-                    src="/logo/incorelab-logo.png"
-                    alt="incorelab"
-                    width={150}
-                    height={32}
-                    style={{ width: "auto" }}
-                    className="h-7 sm:h-8 w-auto object-contain"
-                  />
-                </div>
-              </div>
-              <span className="font-mono-custom text-xs text-accent tracking-widest uppercase block mb-4 font-semibold">
-                ✦ START A NEW ENGAGEMENT
-              </span>
-              <h2 className="font-display headline-huge tracking-tighter text-text uppercase">
-                Let&apos;s talk<span className="text-accent">.</span>
-              </h2>
-            </div>
-
-            <div className="flex items-center">
-              <Button
-                href="/contact"
-                variant="circle"
-                magneticStrength={0.4}
-                className="group"
-              >
-                <span>Start a</span>
-                <span className="text-xl sm:text-2xl font-black">Project</span>
-                <ArrowUpRight className="h-5 w-5 stroke-[2] mt-1 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Button>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-12 sm:pb-16">
+          <div>
+            <h2 className="font-display text-[clamp(2.45rem,12.4vw,9rem)] sm:text-[clamp(4.25rem,9vw,9rem)] leading-none font-semibold">
+              Let&apos;s talk<span className="text-ink-accent">.</span>
+            </h2>
+            <Link href="/work" className="mt-5 inline-flex min-h-11 items-center gap-2 text-base underline">
+              See our work <ArrowUpRight size={17} />
+            </Link>
           </div>
+          <Button href="/contact" variant="circle" magneticStrength={0.24} className="max-sm:w-28 max-[355px]:w-24">
+            <span className="flex flex-col items-center gap-1 font-display font-semibold text-lg sm:text-2xl tracking-tight normal-case leading-none">
+              <ArrowUpRight className="mb-1 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              Start a<br />project
+            </span>
+          </Button>
         </div>
 
         {/* Middle Footer Details */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 py-14 border-b border-border">
+        <div className="grid grid-cols-2 lg:grid-cols-[1.45fr_1.1fr_.65fr_.8fr] gap-8 py-12 border-b border-border">
           {/* Email & Phone with Direct Links */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-2 sm:col-span-1 flex flex-col gap-4">
             <span className="font-mono-custom text-xs text-muted tracking-widest uppercase font-semibold">
               Direct Contact
             </span>
 
             <div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="group flex items-center gap-2.5 text-left font-display text-xl sm:text-2xl font-bold text-text hover:text-accent transition-colors focus-visible:outline-none"
-                data-cursor-pointer
-                aria-label="Copy email address to clipboard"
-              >
-                <span>{email}</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface text-muted group-hover:border-accent group-hover:text-accent transition-colors flex-shrink-0">
-                  {copied ? (
-                    <Check className="h-3.5 w-3.5 text-accent stroke-[2.5]" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5 stroke-[2]" />
-                  )}
-                </span>
-              </button>
-              <p className="font-mono-custom text-[11px] text-muted mt-1">
-                {copied ? (
-                  <span className="text-accent font-semibold">
-                    ✓ Copied to clipboard
+              <div className="flex items-center gap-1">
+                <a href={`mailto:${email}`} className="font-display text-xl xl:text-2xl font-semibold hover:underline">{email}</a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="group inline-flex h-10 w-10 items-center justify-center hover:text-accent"
+                  data-cursor-pointer
+                  aria-label={`Copy ${email}`}
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface text-muted group-hover:border-accent group-hover:text-accent transition-colors flex-shrink-0">
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-accent stroke-[2.5]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5 stroke-[2]" />
+                    )}
                   </span>
-                ) : (
-                  "Click to copy address"
-                )}
-              </p>
+                </button>
+              </div>
+              <span role="status" className="text-sm text-ink-accent">{copied && "Email copied"}</span>
             </div>
 
             {/* Direct Phone & WhatsApp Link */}
@@ -123,7 +95,7 @@ export function Footer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono-custom text-[11px] text-accent font-semibold hover:bg-accent hover:text-[#0E0E10] transition-colors w-fit"
+                className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono-custom text-xs text-accent font-semibold hover:bg-accent hover:text-[#0E0E10] transition-colors w-fit"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>Chat on WhatsApp</span>
@@ -132,15 +104,15 @@ export function Footer() {
           </div>
 
           {/* Studio Location & Local Time */}
-          <div className="flex flex-col gap-3">
+          <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
             <span className="font-mono-custom text-xs text-muted tracking-widest uppercase font-semibold">
-              Global Presence
+              Markets we serve
             </span>
             <div className="font-display text-lg font-medium text-text">
-              Zurich ✦ Dubai ✦ New York
+              UAE · UK · US · Worldwide
             </div>
-            <p className="font-body text-xs text-muted leading-relaxed">
-              Serving high-growth startups and established brands worldwide across European, Gulf, and US time zones.
+            <p className="font-body text-sm text-muted leading-relaxed">
+              We work across European, Gulf and US time zones.
             </p>
           </div>
 
@@ -161,6 +133,7 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li><Link href="/shopify/review">Free store review</Link></li>
             </ul>
           </div>
 
@@ -187,14 +160,16 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Back to Top */}
+        <Link href="/" aria-label="Incorelab home" className="footer-signature">
+          Inc<span className="signature-orb">o<Image src="/icon-512x512.png" alt="" fill sizes="16vw" /></span>relab
+        </Link>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 font-mono-custom text-xs text-muted">
           <div>
-            © {new Date().getFullYear()} INCORELAB (incorelab.com). ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} Incorelab
           </div>
 
           <div className="flex items-center gap-6">
-            <span>NEXT.JS &amp; SHOPIFY DIGITAL STUDIO</span>
+            <Link href="/privacy">Privacy</Link>
             <button
               type="button"
               onClick={handleScrollToTop}

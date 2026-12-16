@@ -1,20 +1,17 @@
 import React from "react";
 import Image from "next/image";
-import { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { offerings } from "@/data/offerings";
 import { servicesData } from "@/data/services";
+import { ServiceMotion } from "@/components/sections/ServiceMotion";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Check, Layers } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Services & Capabilities | What We Build",
-  description:
-    "Our services include Next.js web development, custom Shopify stores, React Native mobile apps, 3D WebGL, branding, AI automation, growth marketing, and cloud hosting.",
-  alternates: {
-    canonical: "/services",
-  },
-};
+export const metadata = pageMeta("/services", "Services & Capabilities | What We Build",
+  "Our services include Next.js web development, custom Shopify stores, React Native mobile apps, 3D WebGL, branding, AI automation, growth marketing, and cloud hosting.");
 
 export default function ServicesPage() {
   return (
@@ -49,7 +46,7 @@ export default function ServicesPage() {
             <article
               key={service.id}
               id={service.id}
-              className="border-b border-border pb-24 last:border-b-0"
+              className="scroll-mt-32 border-b border-border pb-24 last:border-b-0"
             >
               {/* Pillar Header & Graphic */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
@@ -83,10 +80,15 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="pt-8">
-                    <Button href="/contact" variant="pill" size="md" withArrow>
-                      Book {service.title}
-                    </Button>
+                  <div className="flex flex-wrap items-center gap-5 pt-8">
+                    {service.id === "ecommerce-engineering" ? (
+                      <Button href="/shopify" variant="pill" size="md" withArrow>Shopify stores</Button>
+                    ) : (
+                      <Button href="/contact" variant="pill" size="md" withArrow>Book {service.title}</Button>
+                    )}
+                    {offerings.filter(item => item.group === service.id).map(item => (
+                      <Link className="studio-link" key={item.slug} href={`/our-services/${item.slug}`}>{item.name}</Link>
+                    ))}
                   </div>
                 </div>
 
@@ -96,13 +98,11 @@ export default function ServicesPage() {
                     src={service.image}
                     alt={service.title}
                     fill
-                    priority
+                    loading={service.id === "web-development" ? "eager" : "lazy"}
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute top-4 left-4 rounded-full border border-border bg-surface/85 px-3 py-1 font-mono-custom text-[11px] text-accent backdrop-blur-md">
-                    TECHNICAL ARCHITECTURE
-                  </div>
+                  <ServiceMotion id={service.id} />
                 </div>
               </div>
 

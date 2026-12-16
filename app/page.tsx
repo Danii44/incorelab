@@ -1,3 +1,5 @@
+import { FaqSchema } from "@/components/seo/JsonLd";
+import { faqData } from "@/data/faq";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { MarqueeSection } from "@/components/sections/MarqueeSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -6,7 +8,6 @@ import { WorkSection } from "@/components/sections/WorkSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { CtaSection } from "@/components/sections/CtaSection";
 
 export default function HomePage() {
   return (
@@ -18,8 +19,8 @@ export default function HomePage() {
       <WorkSection />
       <ProcessSection />
       <TestimonialsSection />
+      <FaqSchema items={faqData} />
       <FaqSection />
-      <CtaSection />
     </>
   );
 }

@@ -83,7 +83,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "<0.35s", label: "Average First Contentful Paint" },
     techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer", "Webflow", "HTML5", "Node.js", "GraphQL"],
-    image: "/images/service-web.png",
+    image: "/images/service-web.webp",
   },
   {
     id: "ecommerce-engineering",
@@ -92,7 +92,7 @@ export const servicesData: ServiceItem[] = [
     category: "COMMERCE",
     tagline: "Online stores built to turn casual visitors into loyal repeat customers.",
     description:
-      "We design and build custom Shopify Plus stores, headless commerce setups, and straightforward checkout flows that look clean, load instantly, and lift average order value.",
+      "We build Shopify themes and headless stores. We plan collections, product pages and cart interactions around the way your customers shop.",
     deliverables: [
       "Custom Shopify Plus Themes (Liquid)",
       "Headless Hydrogen & Medusa Frontends",
@@ -105,7 +105,7 @@ export const servicesData: ServiceItem[] = [
       {
         id: "shopify-plus-custom",
         title: "Custom Shopify Plus Stores",
-        badge: "Shopify Plus Partner",
+        badge: "Shopify Plus / Liquid",
         description: "Custom Shopify themes built specifically for your brand, without clunky off-the-shelf templates or slow apps.",
         features: ["Tailored Liquid templates", "Custom product customizers", "Automated Shopify Flow scripts", "Flash-sale ready server stability"],
       },
@@ -114,14 +114,14 @@ export const servicesData: ServiceItem[] = [
         title: "Checkout Upgrades & 1-Click Buy",
         badge: "Stripe & Apple Pay",
         description: "Remove checkout friction with one-click payment buttons, native subscription billing, and smart post-purchase upsells.",
-        features: ["Apple Pay & Google Pay 1-click", "In-cart progress bars & upsells", "ReCharge subscription setups", "Zero cart abandonment leaks"],
+        features: ["Apple Pay & Google Pay 1-click", "In-cart progress bars & upsells", "ReCharge subscription setups", "Checkout validation tests"],
       },
       {
         id: "headless-hydrogen",
         title: "Headless Commerce (Hydrogen & Medusa)",
         badge: "Headless E-Com",
         description: "Break free from template constraints with a custom Next.js frontend that tells your brand story with speed and 3D previews.",
-        features: ["Instantaneous page navigations", "3D WebGL product viewports", "Custom bundle builders", "Multi-brand centralized catalog"],
+        features: ["Product page transitions", "3D WebGL product viewports", "Custom bundle builders", "Multi-brand centralized catalog"],
       },
       {
         id: "global-commerce",
@@ -133,7 +133,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "+42%", label: "Average AOV Lift Across Stores" },
     techStack: ["Shopify Plus", "Hydrogen", "Medusa.js", "Liquid", "Stripe", "GraphQL", "Klaviyo", "Sanity CMS"],
-    image: "/images/service-ecommerce.png",
+    image: "/images/service-ecommerce.webp",
   },
   {
     id: "mobile-development",
@@ -183,7 +183,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "60 FPS", label: "Locked Frame-Rate Guarantee" },
     techStack: ["React Native", "Expo", "Swift", "SwiftUI", "Kotlin", "Jetpack Compose", "TypeScript", "PWA"],
-    image: "/images/service-mobile.png",
+    image: "/images/service-mobile.webp",
   },
   {
     id: "game-development-webgl",
@@ -233,7 +233,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "120 FPS", label: "Peak WebGL Performance" },
     techStack: ["Three.js", "React Three Fiber", "GLSL Shaders", "Unity 3D", "WebAssembly", "WebXR", "Blender"],
-    image: "/images/service-game.png",
+    image: "/images/service-game.webp",
   },
   {
     id: "branding-ui-ux",
@@ -283,7 +283,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "3.4x", label: "Average Engagement Lift" },
     techStack: ["Figma", "Framer", "Rive", "Lottie", "Adobe After Effects", "Cinema 4D", "Blender"],
-    image: "/images/service-branding.png",
+    image: "/images/service-branding.webp",
   },
   {
     id: "ai-automation",
@@ -333,7 +333,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "85%", label: "Manual Workflow Time Saved" },
     techStack: ["Python", "PyTorch", "LangChain", "LangGraph", "OpenAI", "Anthropic Claude", "Pinecone", "Hugging Face"],
-    image: "/images/service-ai.png",
+    image: "/images/service-ai.webp",
   },
   {
     id: "growth-marketing",
@@ -383,7 +383,7 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "+148%", label: "Average Year-One ARR Growth" },
     techStack: ["Google Analytics 4", "Mixpanel", "Klaviyo", "Meta Ads", "Google Ads", "Semrush", "PostHog"],
-    image: "/images/service-growth.png",
+    image: "/images/service-growth.webp",
   },
   {
     id: "cloud-devops",
@@ -433,6 +433,6 @@ export const servicesData: ServiceItem[] = [
     ],
     metrics: { value: "99.99%", label: "Uptime SLA Benchmark" },
     techStack: ["AWS", "Cloudflare", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "PostgreSQL", "Datadog"],
-    image: "/images/service-cloud.png",
+    image: "/images/service-cloud.webp",
   },
 ];

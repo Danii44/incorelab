@@ -1,47 +1,42 @@
-export interface ProcessStep {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  deliverables: string[];
-  duration: string;
-}
-
-export const processData: ProcessStep[] = [
+export const processData = [
   {
-    number: "01",
-    title: "Discovery & Blueprint",
-    subtitle: "Real requirements, clear scope, no guesswork",
-    description:
-      "We learn what your business needs, review your current site, and plan the architecture. You get a clear timeline and a fixed-price proposal before we start.",
-    deliverables: ["Technical Plan", "Competitor Review", "Milestone Schedule", "Initial Design Direction"],
+    stage: "Plan",
+    title: "Discovery & scope",
     duration: "Weeks 1 to 2",
+    description:
+      "We sketch the route from the first visit to checkout. For AURA 01, we put fit, finishes and price on the product page. You get a fixed quote and a schedule before design begins.",
+    deliverables: ["Site map", "Competitor review", "Technical plan", "Project schedule"],
+    image: "/images/process/plan.webp",
+    alt: "Pencil sketches of the AURA 01 storefront and mobile product page.",
   },
   {
-    number: "02",
-    title: "Design & Interactive Prototypes",
-    subtitle: "Layouts you can click through on your phone",
-    description:
-      "We design responsive screens and typography systems in Figma. You get a working prototype to click through, test, and approve before anyone writes a line of code.",
-    deliverables: ["Complete Figma Design System", "Clickable Mobile & Desktop Prototypes", "Component Library", "Motion Notes"],
+    stage: "Design",
+    title: "Design & prototyping",
     duration: "Weeks 3 to 5",
+    description:
+      "You try the design on your phone and desktop before we write code. In the AURA 01 prototype, you can compare finishes, pick a pair and see what lands in your bag.",
+    deliverables: ["Figma layouts", "Clickable prototype", "Component library", "Motion notes"],
+    image: "/images/process/design.webp",
+    alt: "Desktop and mobile layouts for AURA 01 on a design canvas.",
   },
   {
-    number: "03",
-    title: "Engineering & Testing",
-    subtitle: "Clean code and thorough device checks",
-    description:
-      "We build your site or app with Next.js and TypeScript. We test on real phones, tablets, and laptops to make sure every page loads fast and feels snappy.",
-    deliverables: ["Full Production Codebase", "CMS & API Integrations", "Cross-Device Testing", "Fast Page Speed Setup"],
+    stage: "Build",
+    title: "Development & testing",
     duration: "Weeks 6 to 9",
+    description:
+      "We connect the storefront to your catalogue and test the shopping flow on real devices. For AURA 01, we check that the finish you choose stays selected all the way to checkout.",
+    deliverables: ["Site code", "Store integrations", "Device testing", "Speed checks"],
+    image: "/images/process/build.webp",
+    alt: "The headphone finish selector and Add to bag button on a phone in front of a code editor.",
   },
   {
-    number: "04",
-    title: "Launch & Ongoing Support",
-    subtitle: "Domain switch, analytics setup, and post-launch help",
+    stage: "Launch",
+    title: "Launch & support",
+    duration: "Week 10 onwards",
     description:
-      "We handle your domain launch, set up analytics, verify search indexing, and stay on call for 30 days so your team can launch with complete confidence.",
-    deliverables: ["Smooth Domain Launch", "Analytics & Search Console Setup", "Admin Handover Call", "30-Day Post-Launch Support"],
-    duration: "Week 10 and beyond",
+      "We connect your domain, place a test order and check that analytics records the sale. We show your team how to edit products and stay available for 30 days after launch.",
+    deliverables: ["Domain setup", "Search & analytics", "Team walkthrough", "30 days of support"],
+    image: "/images/process/launch.webp",
+    alt: "The finished AURA 01 concept store on a laptop beside the silver headphones.",
   },
 ];

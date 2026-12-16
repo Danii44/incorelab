@@ -1,19 +1,13 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { projectsData } from "@/data/projects";
 import { ArrowUpRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Selected Work | Projects & Design Demos",
-  description:
-    "Explore our original website demos, app concepts, and client case studies.",
-  alternates: {
-    canonical: "/work",
-  },
-};
+export const metadata = pageMeta("/work", "Selected Work | Projects & Design Demos",
+  "Explore our original website demos, app concepts, and client case studies.");
 
 export default function WorkPage() {
   return (

@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
+import localFont from "next/font/local";
+import { origin, pageMeta } from "@/lib/site";
+import { Measurement } from "@/components/Measurement";
 import "./globals.css";
+import "@/components/sections/studio.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -12,6 +15,13 @@ import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { Preloader } from "@/components/ui/Preloader";
 import { PageCurtain } from "@/components/ui/PageCurtain";
 import { JsonLd } from "@/components/seo/JsonLd";
+
+const generalSans = localFont({
+  src: "./fonts/GeneralSans-Variable.woff2",
+  weight: "200 700",
+  variable: "--general-sans",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,7 +35,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-INCORELAB";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -37,49 +46,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  ...pageMeta("/", "Incorelab | Shopify, Web Development & Mobile Apps",
+    "Incorelab designs Shopify stores, custom websites and mobile apps for businesses in the UAE, UK, US and worldwide."),
   title: {
-    default: "incorelab | Web Development, E-Commerce, Mobile Apps & AI Studio",
-    template: "%s | incorelab",
+    default: "Incorelab | Shopify, Web Development & Mobile Apps",
+    template: "%s | Incorelab",
   },
-  description:
-    "Incorelab is an independent digital studio in Dubai and Zurich. We build fast Next.js web applications, custom Shopify stores, React Native mobile apps, and applied AI workflows.",
-  keywords: [
-    "web development Dubai",
-    "website design Dubai UAE",
-    "Next.js agency Dubai",
-    "Shopify Plus partner Dubai",
-    "ecommerce web design UAE",
-    "mobile app development Dubai",
-    "React Native agency UAE",
-    "AI automation agency Dubai",
-    "software development company UAE",
-    "Three.js 3D web design",
-    "Figma UI UX design studio Dubai",
-    "digital agency Zurich",
-    "headless commerce studio",
-    "technical SEO agency Dubai",
-    "Answer Engine Optimization AEO",
-    "Generative Engine Optimization GEO",
-    "enterprise cloud hosting",
-  ],
-  authors: [{ name: "Incorelab", url: "https://incorelab.com" }],
-  creator: "incorelab",
-  metadataBase: new URL("https://incorelab.com"),
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      ar: "/?lang=ar",
-      "x-default": "/",
-    },
-  },
-  other: {
-    "geo.region": "AE-DU, CH-ZH",
-    "geo.placename": "Dubai, Zurich",
-    "geo.position": "25.1857;55.2728",
-    "ICBM": "25.1857, 55.2728",
-    "format-detection": "telephone=no",
-  },
+  metadataBase: new URL(origin),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -90,31 +63,6 @@ export const metadata: Metadata = {
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: ["ar_AE"],
-    url: "https://incorelab.com",
-    title: "incorelab | Web Development, E-Commerce, Mobile Apps & AI Studio",
-    description:
-      "We design and build fast websites, Shopify stores, mobile apps, and custom AI tools for ambitious brands.",
-    siteName: "incorelab",
-    images: [
-      {
-        url: "/images/service-web.svg",
-        width: 1200,
-        height: 630,
-        alt: "incorelab - Digital Studio & Software Engineering",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "incorelab | Web Development, E-Commerce, Mobile Apps & AI Studio",
-    description: "Custom Next.js websites, Shopify stores, mobile apps, and AI systems.",
-    creator: "@incorelab",
-    images: ["/images/service-web.svg"],
   },
   robots: {
     index: true,
@@ -137,37 +85,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${generalSans.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <head>
-        {/* Google Tag Manager Script Container */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
-        {/* JSON-LD Schema Graph for SEO/GEO/AEO */}
         <JsonLd />
       </head>
 
       <body className="min-h-screen bg-bg text-text antialiased selection:bg-accent selection:text-[#0E0E10]">
-        {/* Google Tag Manager (noscript fallback) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -177,6 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <LocaleProvider>
             <SmoothScrollProvider>
               <Preloader />
+              <Measurement />
               <NoiseOverlay />
               <Cursor />
               <Navbar />

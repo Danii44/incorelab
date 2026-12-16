@@ -21,7 +21,7 @@ export const faqData: FaqItem[] = [
     category: "ENGINEERING",
     question: "Why do you build primarily with Next.js and Tailwind CSS?",
     answer:
-      "They give you the fastest page speeds available. Next.js loads pages in under 400ms and helps your pages rank higher on Google. Tailwind keeps the code clean and lightweight so your site stays fast even as it grows.",
+      "We use Next.js to render product pages and articles on the server. Tailwind helps keep spacing, colour and typography consistent across the site. We test page speed with your actual images and integrations.",
   },
   {
     category: "PRICING & ENGAGEMENT",
@@ -33,7 +33,7 @@ export const faqData: FaqItem[] = [
     category: "E-COMMERCE & SHOPIFY",
     question: "Do you build custom Shopify themes or headless stores?",
     answer:
-      "We do both, depending on what makes sense for your business. If you rely on native Shopify apps, we build custom Liquid themes. If you need lightning-fast speed, custom 3D product previews, or advanced international routing, we build a headless frontend using Next.js.",
+      "We build both. A Liquid theme lets you manage page sections in the Shopify editor. We consider a separate Next.js storefront when you need features such as a custom 3D configurator or a specific integration.",
   },
   {
     category: "AI & INTEGRATION",

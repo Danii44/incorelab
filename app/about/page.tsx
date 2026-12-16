@@ -1,17 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "About Us | The Studio and How We Work",
-  description:
-    "Incorelab is an independent digital studio in Zurich and New York. No account managers, no junior handoffs. You work directly with senior engineers and designers.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = pageMeta("/about", "About Us | The Studio and How We Work",
+  "Meet the design and engineering team behind Incorelab. We work with clients in the UAE, UK, US and worldwide.");
 
 export default function AboutPage() {
   return (
@@ -53,7 +47,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7 flex flex-col gap-6 font-display text-xl text-text/90 font-normal leading-relaxed">
             <p>
-              Incorelab was founded in 2024 by an ensemble of senior software engineers, creative directors, and product designers based in Zurich and New York. We spent years watching traditional agencies charge enterprise rates while delegating actual development to junior contractors.
+              Our designers and engineers work directly with your team. We agree on the scope together, share working versions during the build and walk you through the finished site.
             </p>
             <p className="font-body text-base text-muted leading-relaxed">
               We decided to operate differently. When you work with Incorelab, there are zero account executives, zero games of telephone, and zero unnecessary layers. You collaborate directly with the senior developers and art directors who write every line of TypeScript, design every Figma component, and test your product on real hardware.
@@ -65,7 +59,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-16 border-b border-border">
           <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border bg-surface">
             <Image
-              src="/images/service-web.svg"
+              src="/images/studio.webp"
               alt="Atelier workspace & core architecture"
               fill
               className="object-cover"
@@ -78,7 +72,7 @@ export default function AboutPage() {
 
           <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border bg-surface">
             <Image
-              src="/images/service-cloud.svg"
+              src="/images/service-cloud.webp"
               alt="Systems architecture and cloud orchestration"
               fill
               className="object-cover"
@@ -91,10 +85,10 @@ export default function AboutPage() {
 
           <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border bg-surface">
             <Image
-              src="/images/service-branding.svg"
+              src="/images/proof.webp"
               alt="Typography and spatial design systems"
               fill
-              className="object-cover"
+              className="object-cover object-[17%_center]"
               sizes="(max-width: 768px) 100vw, 33vw"
             />
             <div className="absolute bottom-4 left-4 font-mono-custom text-xs text-white bg-black/60 px-3 py-1 rounded-full backdrop-blur-md">

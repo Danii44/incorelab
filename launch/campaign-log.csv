@@ -1,0 +1,10 @@
+﻿Period,Market,Campaign,Currency,Spend,Clicks,Actual enquiries,Qualified leads,Confirmed calls,Won projects,Gross profit before ads,Cost per qualified lead,Acquisition cost,Gross profit less ad spend
+,United Arab Emirates,shopify_uae_build,AED,,,,,,,,"=IF(H2>0,E2/H2,"""")","=IF(J2>0,E2/J2,"""")","=IF(COUNT(K2,E2)=2,K2-E2,"""")"
+,United Arab Emirates,shopify_uae_redesign,AED,,,,,,,,"=IF(H3>0,E3/H3,"""")","=IF(J3>0,E3/J3,"""")","=IF(COUNT(K3,E3)=2,K3-E3,"""")"
+,United Kingdom,shopify_uk_build,GBP,,,,,,,,"=IF(H4>0,E4/H4,"""")","=IF(J4>0,E4/J4,"""")","=IF(COUNT(K4,E4)=2,K4-E4,"""")"
+,United Kingdom,shopify_uk_redesign,GBP,,,,,,,,"=IF(H5>0,E5/H5,"""")","=IF(J5>0,E5/J5,"""")","=IF(COUNT(K5,E5)=2,K5-E5,"""")"
+,United States,shopify_us_build,USD,,,,,,,,"=IF(H6>0,E6/H6,"""")","=IF(J6>0,E6/J6,"""")","=IF(COUNT(K6,E6)=2,K6-E6,"""")"
+,United States,shopify_us_redesign,USD,,,,,,,,"=IF(H7>0,E7/H7,"""")","=IF(J7>0,E7/J7,"""")","=IF(COUNT(K7,E7)=2,K7-E7,"""")"
+,United Arab Emirates,shopify_uae_review,AED,,,,,,,,"=IF(H8>0,E8/H8,"""")","=IF(J8>0,E8/J8,"""")","=IF(COUNT(K8,E8)=2,K8-E8,"""")"
+,United Kingdom,shopify_uk_review,GBP,,,,,,,,"=IF(H9>0,E9/H9,"""")","=IF(J9>0,E9/J9,"""")","=IF(COUNT(K9,E9)=2,K9-E9,"""")"
+,United States,shopify_us_review,USD,,,,,,,,"=IF(H10>0,E10/H10,"""")","=IF(J10>0,E10/J10,"""")","=IF(COUNT(K10,E10)=2,K10-E10,"""")"

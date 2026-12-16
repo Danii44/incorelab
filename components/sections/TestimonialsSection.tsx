@@ -48,19 +48,15 @@ export function TestimonialsSection() {
   };
 
   return (
-    <Section id="testimonials" className="relative overflow-hidden bg-surface/40">
+    <Section id="testimonials" className="studio-section relative overflow-hidden bg-surface/40">
       <Container size="fluid">
         {/* Header */}
-        <div className="mb-14 sm:mb-20 flex items-center justify-between border-b border-border pb-8">
+        <div className="studio-heading">
           <div>
-            <div className="flex items-center gap-3 font-mono-custom text-xs text-muted mb-2">
-              <span className="text-accent font-bold">05 //</span>
-              <span>CLIENT FEEDBACK</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text">
-              What Clients Say<span className="text-accent">.</span>
-            </h2>
+            <div className="studio-index"><span>05 /</span> Client feedback</div>
+            <h2 className="studio-title">What clients say<span>.</span></h2>
           </div>
+
 
           {/* Carousel Arrows */}
           <div className="flex items-center gap-3">
@@ -86,7 +82,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* Drag Carousel Content */}
-        <div className="relative min-h-[340px] sm:min-h-[280px]">
+        <div className="relative min-h-[280px]">
           <AnimatePresence custom={direction} mode="wait">
             <motion.div
               key={current.id}
@@ -106,20 +102,20 @@ export function TestimonialsSection() {
                   handlePrev();
                 }
               }}
-              className="cursor-grab active:cursor-grabbing flex flex-col justify-between"
+              className="touch-pan-y cursor-grab active:cursor-grabbing flex flex-col justify-between"
             >
               {/* Quote Mark Icon */}
-              <div className="mb-6 text-accent opacity-70">
+              <div className="mb-4 text-ink-accent">
                 <Quote className="h-10 w-10 sm:h-12 sm:w-12 rotate-180 stroke-[1]" />
               </div>
 
               {/* Large Editorial Quote */}
-              <blockquote className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-text leading-[1.18] select-none">
-                &ldquo;{current.quote}&rdquo;
+              <blockquote className="font-display text-[clamp(1.55rem,3.05vw,3.1rem)] font-[450] text-text leading-[1.23] select-none max-w-[48ch]">
+                {current.quote}
               </blockquote>
 
               {/* Author & Project in Mono */}
-              <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-t border-border pt-6 font-mono-custom text-xs">
+              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-t border-border pt-6 font-mono-custom text-xs">
                 <div>
                   <span className="text-text font-bold text-sm block">
                     {current.author}
@@ -141,9 +137,9 @@ export function TestimonialsSection() {
         </div>
 
         {/* Bottom Pagination Dots */}
-        <div className="mt-12 flex items-center justify-between border-t border-border/40 pt-4 font-mono-custom text-xs text-muted">
-          <span>DRAG HORIZONTALLY TO FLIP TESTIMONIALS</span>
-          <div className="flex items-center gap-2">
+        <div className="mt-6 flex items-center justify-between font-mono-custom text-xs text-muted">
+          <span>{currentIndex + 1} / {testimonialsData.length}</span>
+          <div className="flex items-center">
             {testimonialsData.map((_, idx) => (
               <button
                 key={idx}
@@ -152,11 +148,12 @@ export function TestimonialsSection() {
                   setDirection(idx > currentIndex ? 1 : -1);
                   setCurrentIndex(idx);
                 }}
-                className={`h-1.5 transition-all duration-300 rounded-full ${
-                  currentIndex === idx ? "w-8 bg-accent" : "w-2 bg-border hover:bg-muted"
-                }`}
+                className="grid h-10 w-10 place-items-center"
+                aria-current={currentIndex === idx}
                 aria-label={`Go to slide ${idx + 1}`}
-              />
+              >
+                <span className={`block h-1.5 rounded-full transition-all ${currentIndex === idx ? "w-8 bg-accent" : "w-2 bg-muted"}`}/>
+              </button>
             ))}
           </div>
         </div>
