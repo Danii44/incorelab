@@ -72,7 +72,7 @@ export const translations: Record<Locale, TranslationDict> = {
         "Direct talk with engineers, no sales reps",
         "Clear milestones and fixed prices",
         "You own 100% of the code and design",
-        "Under 400ms speed on every page",
+        "Mobile page speed checks",
       ],
       confidentiality:
         "All client conversations and project details are held in strict confidence under mutual NDA.",
@@ -125,7 +125,7 @@ export const translations: Record<Locale, TranslationDict> = {
         "تواصل مباشر مع كبار المهندسين دون وسطاء",
         "مراحل واضحة وأسعار ثابتة بدون رسوم خفية",
         "ملكية كاملة بنسبة 100% لكافة الأكواد والتصاميم",
-        "سرعة تحميل فائقة أقل من 400 مللي ثانية",
+        "اختبار سرعة الصفحات على الهاتف",
       ],
       confidentiality:
         "جميع مناقشات العملاء وتفاصيل المشاريع محمية باتفاقية عدم إفصاح رسمية وقانونية (NDA).",

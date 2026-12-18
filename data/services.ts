@@ -26,12 +26,13 @@ export const servicesData: ServiceItem[] = [
     number: "01",
     title: "Web Development",
     category: "ENGINEERING",
-    tagline: "Custom websites and web applications built for speed, clean code, and zero lag.",
+    tagline: "Editable WordPress websites and custom web applications.",
     description:
-      "We build tailored Next.js and React web applications, custom marketing sites, and lightweight HTML5 platforms. No bloated drag-and-drop builders, no slow plugins. Just clean, maintainable TypeScript that loads in under 400ms.",
+      "We build WordPress sites for teams that publish regularly and Next.js applications for custom workflows. We test the pages your customers rely on, from the first visit to a completed enquiry.",
     deliverables: [
       "Custom Next.js & React Web Applications",
       "Headless Shopify & E-Commerce Frontends",
+      "WordPress themes and site migrations",
       "Framer & Webflow Production Sites",
       "Semantic HTML5, CSS & Modern JavaScript",
       "Interactive 3D WebGL & Shader Experiences",

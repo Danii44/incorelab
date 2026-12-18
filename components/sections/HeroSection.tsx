@@ -55,7 +55,7 @@ export function HeroSection() {
     <section className="reel-hero" aria-labelledby="home-heading">
       <div className="reel-layout">
         <div className="reel-copy">
-          <h1 id="home-heading">We build<br />what’s next<span>.</span></h1>
+          <h1 id="home-heading">We build <br />what’s next<span>.</span></h1>
           <p>We design and build custom websites, Shopify stores and mobile apps.</p>
           <div className="reel-actions">
             <a

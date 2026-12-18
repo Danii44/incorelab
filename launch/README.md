@@ -22,22 +22,22 @@ Track store reviews separately. A free review request can be useful even if the 
 2. Keep the current site available for rollback. Check the nine rewritten service pages against the original offers. Confirm which old articles, portfolio items and archives need to move. Do not redirect unrelated pages to the homepage.
 3. Verify case study results, testimonials, prices, response times, social accounts, the WhatsApp number and the capacity for free reviews. Replace or remove any unconfirmed claims before advertising.
 4. Activate contact@incorelab.com. Set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS for the server. See the main README. Test inbox delivery, reply address and spam placement using each form. With no mailbox settings, the forms only copy the request for WhatsApp.
-5. Vercel Web Analytics loads after consent on production. Google Tag Manager is optional. Check the notice at /privacy against the actual business processes, retention settings and tags. Use a verified Google Tag Manager container. Set NEXT_PUBLIC_GTM_ID at build time and rebuild. Without it, the site skips the container.
+5. Google Analytics and Vercel Analytics load after consent. GA4 runs only on the canonical production origin. Keep enhanced measurement off to avoid automatic form events and duplicate page views.
 6. Protect the production branch and make a separate preview. Check the host response headers. The vercel.app host is marked noindex. Check that production has no noindex restriction.
 7. Preserve all mail DNS records. Test HTTPS, the preferred www redirect, old links, forms, page titles and mobile checkout demos on the real host. Submit https://www.incorelab.com/sitemap.xml to Search Console. Review indexing and 404 reports after the move.
 
 ## Measurement
 
-For the campaign suffix in search-ads.csv, use the final URL suffix field without a leading question mark. Only the offer and market encoded in utm_campaign reach the enquiry email. The supported pattern is shopify followed by uae, uk or us and then build, redesign or review, separated by underscores. The page can read its current campaign directly. Storage across the tab requires analytics approval and a configured container.
+For the campaign suffix in search-ads.csv, use the final URL suffix field without a leading question mark. Only the offer and market encoded in utm_campaign reach the enquiry email. The supported pattern is shopify followed by uae, uk or us and then build, redesign or review, separated by underscores. The page can read its current campaign directly. Storage across the tab requires analytics approval.
 
-| Data layer event | Meaning | How to use it |
+| GA4 event | Meaning | How to use it |
 | --- | --- | --- |
-| generate_lead | Mail server accepted the brief | Count once using lead_reference. Check inbox delivery separately. |
+| generate_lead | Mail server accepted the brief | Count one submission per successful response. Check inbox delivery separately. |
 | booking_request | The visitor asked for a call on an accepted brief | Secondary event. Confirm a slot manually. |
 | whatsapp_click | Visitor opened a WhatsApp link | Secondary event only. Check the chat before recording a lead. |
 | brief_copied | The visitor copied the brief | Secondary event only. No message was sent. |
 
-Use GTM custom event triggers and data layer variables for lead_type, campaign_name and lead_reference. Only send the fields you need. Turn off automatic form scraping and avoid sending raw URL parameters containing personal details. Test allow, decline and withdrawal before publishing tags. Confirm delivery in the actual analytics account and avoid counting a GA4 import and a Google Ads tag twice.
+Check the four event names in GA4. Keep enquiry references, visitor details and raw query strings out of the events. Test allow, decline and withdrawal before launch. Confirm delivery in the actual analytics account and avoid counting a GA4 import and a Google Ads tag twice.
 
 Use lead-log.csv privately for one row per real enquiry and campaign-log.csv for spend and results. Enter gross profit before ads and the cost in the same currency. Compare cost per qualified lead with gross profit per sale multiplied by the fraction of qualified leads that buy and the share of profit you can spend on acquisition. Pause if delivery or attribution breaks.
 

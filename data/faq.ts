@@ -27,7 +27,7 @@ export const faqData: FaqItem[] = [
     category: "PRICING & ENGAGEMENT",
     question: "How do you handle pricing?",
     answer:
-      "We work with fixed milestone pricing so there are never surprise bills. Smaller sprint projects and focused tools start at AED 5,000 to AED 15,000 (~$1,400 to $4,000 USD). Full custom websites and flagship Shopify stores usually fall between AED 15,000 and AED 35,000 (~$4,000 to $9,500 USD). Advanced platforms and mobile apps range between AED 35,000 and AED 75,000 (~$9,500 to $20,000 USD), with large enterprise systems starting at AED 75,000+ (~$20,000+ USD). We also offer dedicated monthly support starting at AED 6,500 (~$1,800 USD) per month. You own 100% of the code and design from day one.",
+      "We work with fixed milestone pricing so there are never surprise bills. Smaller sprint projects and focused tools start at AED 5,000 to AED 15,000 (~$1,400 to $4,000 USD). Full custom websites and flagship Shopify stores usually fall between AED 15,000 and AED 35,000 (~$4,000 to $9,500 USD). Advanced platforms and mobile apps range between AED 35,000 and AED 75,000 (~$9,500 to $20,000 USD), with large enterprise systems starting at AED 75,000+ (~$20,000+ USD). We also offer dedicated monthly support starting at AED 6,500 (~$1,800 USD) per month. We agree the handover terms before work starts and transfer the project files at launch.",
   },
   {
     category: "E-COMMERCE & SHOPIFY",

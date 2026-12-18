@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     const legacy = [
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/our-services", destination: "/services", permanent: true },

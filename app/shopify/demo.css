@@ -35,6 +35,7 @@
 }
 .shoe-turn button, .shoe-swatches button, .demo-bag button:not(.shoe-action) { min-width: 44px; border-radius: 2rem; }
 .shoe-turn button:hover, .demo-bag button:not(.shoe-action):hover { background: #ffffff75; }
+.shoe-load { gap: .5rem; background: #ffffff94; padding-inline: 1.15rem; font-weight: 600; }
 .shoe-options {
   display: grid; gap: .75rem; margin: .55rem; padding: 1.2rem var(--pad);
   background: #ffffffec; border-radius: 1.1rem;

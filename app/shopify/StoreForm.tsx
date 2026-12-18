@@ -58,8 +58,8 @@ export function StoreForm({ intent, enabled }: { intent: Intent; enabled: boolea
       const responseData = await response.json();
       const id = responseData.data?.referenceId;
       if (!response.ok || !responseData.success || !id) throw new Error("Unconfirmed");
-      track("generate_lead", intent, id);
-      if (call) track("booking_request", intent, id);
+      track("generate_lead", intent);
+      if (call) track("booking_request", intent);
       setReference(id);
     } catch {
       setDraft(shopifyBrief(result.data));

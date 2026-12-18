@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { FaqSchema, ServiceSchema } from "@/components/seo/JsonLd";
+import { FaqSchema, ServiceSchema, Breadcrumbs } from "@/components/seo/JsonLd";
 import { getSmtpConfig } from "@/lib/contact-smtp";
 import { contactInfo } from "@/data/navigation";
 import { pageMeta } from "@/lib/site";
@@ -26,6 +26,7 @@ export async function StorePage({ intent }: { intent: Intent }) {
     <Container size="fluid" className="shop-page">
       <ServiceSchema path={offer.path} name={offer.title} description={offer.summary} />
       <FaqSchema items={questions} />
+      {intent !== "build" && <Breadcrumbs section="Shopify" sectionPath="/shopify" name={offer.title} path={offer.path} />}
       <section className="shop-hero">
         <div>
           <nav className="shop-nav" aria-label="Shopify services">
@@ -78,6 +79,9 @@ export async function StorePage({ intent }: { intent: Intent }) {
         <div>
           <div className="studio-index"><span>03 /</span> FAQ</div>
           <h2>Common questions<span>.</span></h2>
+          <Link className="studio-link mt-6" href={intent === "build" ? "/blog/shopify-store-cost" : "/blog/shopify-redesign-checklist"}>
+            {intent === "build" ? "Compare store budgets" : "Mobile redesign checklist"} <ArrowUpRight size={18} />
+          </Link>
         </div>
         <div>
           {questions.map(({ question, answer }, i) => (

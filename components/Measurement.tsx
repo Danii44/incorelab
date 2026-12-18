@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Script from "next/script";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
-import { campaign, containerId, hasMeasurement, preferenceKey, track } from "@/lib/measurement";
+import { campaign, measurePage, preferenceKey, track } from "@/lib/measurement";
 
-const vercelAnalytics = process.env.NODE_ENV === "production" &&
+const enabled = process.env.NODE_ENV === "production" &&
   process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview";
-const enabled = vercelAnalytics || hasMeasurement;
 
 function excludeQuery(event: BeforeSendEvent) {
   const url = new URL(event.url, window.location.origin);
@@ -23,7 +21,10 @@ export function Measurement() {
   useEffect(() => {
     if (!enabled) return;
     function readChoice() {
-      try { setChoice(localStorage.getItem(preferenceKey) || "ask"); }
+      try {
+        const previous = localStorage.getItem("incorelab_measurement");
+        setChoice(localStorage.getItem(preferenceKey) || (previous === "no" ? "no" : "ask"));
+      }
       catch { setChoice("no"); }
     }
     function settings() { setChoice("ask"); }
@@ -33,7 +34,8 @@ export function Measurement() {
   }, []);
 
   useEffect(() => {
-    if (!hasMeasurement || choice !== "yes") return;
+    if (choice !== "yes") return;
+    measurePage(path);
     const tag = campaign();
     if (tag) {
       try { sessionStorage.setItem("incorelab_campaign", tag); } catch {}
@@ -59,23 +61,11 @@ export function Measurement() {
 
   if (!enabled || choice === null || choice === "no") return null;
   if (choice === "yes") {
-    return <>
-      {vercelAnalytics && <Analytics beforeSend={excludeQuery} />}
-      {hasMeasurement && <Script id="measurement-container" strategy="afterInteractive">{`
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
-      (function(){
-        const tag = document.createElement('script');
-        tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtm.js?id=${containerId}';
-        document.head.appendChild(tag);
-      })();
-      `}</Script>}
-    </>;
+    return <Analytics beforeSend={excludeQuery} />;
   }
   return (
     <aside aria-label="Analytics preferences" className="fixed bottom-4 left-4 right-4 z-[9999] rounded-2xl border border-border bg-surface p-5 text-sm shadow-xl sm:max-w-md">
-      <p>Allow analytics to see which pages people visit{hasMeasurement ? " and which campaigns bring enquiries" : ""}? <Link className="underline" href="/privacy">Privacy details</Link></p>
+      <p>Allow Google Analytics and Vercel Analytics to measure visits and enquiry actions? Google uses cookies. <Link className="underline" href="/privacy">Privacy details</Link></p>
       <div className="mt-3 flex gap-3">
         <button className="rounded-full border border-border min-h-11 px-5" onClick={() => choose("no")}>Decline</button>
         <button className="rounded-full border border-border min-h-11 px-5" onClick={() => choose("yes")}>Allow</button>

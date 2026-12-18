@@ -134,6 +134,7 @@ export function Footer() {
                 </li>
               ))}
               <li><Link href="/shopify/review">Free store review</Link></li>
+              <li><Link href="/blog">Store guides</Link></li>
             </ul>
           </div>
 

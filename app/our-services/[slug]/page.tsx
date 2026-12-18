@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { offerings } from "@/data/offerings";
 import { servicesData } from "@/data/services";
 import { pageMeta } from "@/lib/site";
-import { ServiceSchema } from "@/components/seo/JsonLd";
+import { FaqSchema, ServiceSchema, Breadcrumbs } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
@@ -30,6 +30,8 @@ export default async function Offering(props: Props) {
   return (
     <Container size="fluid" className="pt-32 pb-24 sm:pt-40">
       <ServiceSchema path={path} name={item.name} description={item.summary} />
+      <Breadcrumbs section="Services" sectionPath="/services" name={item.name} path={path} />
+      <FaqSchema items={item.questions} />
       <Link className="studio-index" href={`/services#${group.id}`}>← Services / {group.title}</Link>
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <div>
@@ -55,6 +57,21 @@ export default async function Offering(props: Props) {
           </li>
         ))}
       </ol>
+      <section className="mt-20 border-t border-border pt-10 grid gap-8 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <h2 className="font-display text-4xl font-semibold tracking-tight">Before we start<span className="text-accent">.</span></h2>
+          <Link className="studio-link mt-6" href={"/work/" + item.example.slug}>{item.example.label} ↗</Link>
+        </div>
+        <div className="space-y-8">
+          {item.questions.map(({ question, answer }) => (
+            <div key={question}>
+              <h3 className="font-display text-xl font-semibold">{question}</h3>
+              <p className="mt-2 max-w-prose leading-relaxed text-muted">{answer}</p>
+            </div>
+          ))}
+          <Link className="studio-link" href="/contact">Ask about your project ↗</Link>
+        </div>
+      </section>
     </Container>
   );
 }

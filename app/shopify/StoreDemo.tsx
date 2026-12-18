@@ -22,8 +22,11 @@ function Turntable({ color }: { color: number }) {
   const [angle, turn] = useState(0);
   const [scene, setScene] = useState<Scene | null>(null);
   const [unavailable, fallback] = useState(false);
+  const [requested, requestModel] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (!requested && window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches) return;
     const node = canvas.current!;
     let disposed = false;
     let viewer: Scene | undefined;
@@ -32,6 +35,7 @@ function Turntable({ color }: { color: number }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
+      setLoading(true);
       import("./shoeScene").then(module => module.createShoe(node)).then(result => {
         if (disposed) return result.dispose();
         viewer = result;
@@ -45,13 +49,19 @@ function Turntable({ color }: { color: number }) {
       node.removeEventListener("webglcontextlost", lost);
       viewer?.dispose();
     };
-  }, []);
+  }, [requested]);
 
   useEffect(() => { scene?.update(angle, color); }, [angle, color, scene]);
   const ready = scene && !unavailable;
   return (
     <div className="shoe-stage">
-      {!ready && <Image src={poster(color)} alt={colors[color].name + " sneaker"} fill unoptimized loading="eager" />}
+      {!ready && <Image src={poster(color)} alt={colors[color].name + " sneaker"} fill unoptimized loading="eager" fetchPriority="high" />}
+      {!ready && <div className="shoe-turn" aria-live="polite">
+        {unavailable ? "3D unavailable. Choose a colour to see the photo." :
+          <button type="button" className="shoe-load" disabled={requested || loading} onClick={() => requestModel(true)}>
+            <Rotate3D size={17} /> {requested || loading ? "Loading 3D…" : "View in 3D"}
+          </button>}
+      </div>}
       <canvas ref={canvas} aria-label={colors[color].name + " sneaker, drag to rotate or use the arrow buttons"}
         style={{ opacity: ready ? 1 : 0 }}
         onPointerDown={event => {

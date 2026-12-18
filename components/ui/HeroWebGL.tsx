@@ -60,7 +60,7 @@ export function HeroWebGL({ sources, position }: Props) {
       <canvas ref={canvas} hidden={reduceMotion || !ready} />
       {(!ready || reduceMotion) && (
         <div className="reel-poster">
-          {[-2, -1, 0, 1, 2].map(offset => (
+          {[-1, 0, 1].map(offset => (
             <Image
               key={position + offset}
               style={{ transform: `translateZ(calc(-1 * var(--radius))) rotateX(${-offset * 45}deg) translateZ(var(--radius))` }}
@@ -68,7 +68,7 @@ export function HeroWebGL({ sources, position }: Props) {
               width={1080}
               height={532}
               alt=""
-              loading="eager"
+              loading={offset === 0 ? "eager" : "lazy"}
               fetchPriority={offset === 0 ? "high" : "low"}
               draggable={false}
             />

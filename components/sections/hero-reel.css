@@ -115,8 +115,7 @@
   transition: transform .85s cubic-bezier(.23,1,.32,1), opacity .65s;
   backface-visibility: hidden;
 }
-.reel-poster img:not(:nth-child(3)) { opacity: .64; }
-.reel-poster img:first-child, .reel-poster img:last-child { opacity: 0; }
+.reel-poster img:not(:nth-child(2)) { opacity: .64; }
 .reel-preview {
   position: absolute;
   inset: 30% 9% 30% 10%;

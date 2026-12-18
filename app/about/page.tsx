@@ -113,7 +113,7 @@ export default function AboutPage() {
               <span className="font-mono-custom text-2xl font-bold text-accent block mb-4">01</span>
               <h3 className="font-display text-2xl font-bold text-text mb-3">Speed Is A Feature</h3>
               <p className="font-body text-sm text-muted leading-relaxed">
-                If your site takes more than 2 seconds to load, customers leave. We build fast Next.js applications that load under 400ms and pass Core Web Vitals with flying colors.
+                We test the largest images, scripts and interactions on key pages. After launch, real visitor data helps us decide what to improve next.
               </p>
             </div>
 

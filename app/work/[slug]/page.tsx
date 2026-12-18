@@ -6,6 +6,7 @@ import { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { pageMeta } from "@/lib/site";
+import { Breadcrumbs } from "@/components/seo/JsonLd";
 import { projectsData } from "@/data/projects";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -53,6 +54,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article className="pt-32 pb-24 sm:pt-40 sm:pb-36">
+      <Breadcrumbs section="Work" sectionPath="/work" name={project.name} path={"/work/" + project.slug} />
       {/* Top Breadcrumb & Category */}
       <Container size="fluid">
         <div className="flex items-center justify-between border-b border-border pb-6 font-mono-custom text-xs text-muted">

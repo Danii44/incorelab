@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { useForm, useWatch, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { campaign, track } from "@/lib/measurement";
@@ -215,7 +214,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
       if (!response.ok || !result.success || !result.data?.referenceId) {
         throw new Error("Submission failed");
       }
-      track("generate_lead", "contact", result.data.referenceId);
+      track("generate_lead", "contact");
       setReferenceId(result.data.referenceId);
       setIsSubmitted(true);
       reset();
@@ -228,37 +227,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
 
   return (
     <div className="relative pt-28 pb-24 sm:pt-36 sm:pb-32 overflow-hidden min-h-screen bg-bg">
-      {/* Background Layer 1: Ambient Sunlight Caustic Beam */}
-      <div
-        className="pointer-events-none absolute -top-10 -left-20 sm:left-0 w-[140%] sm:w-full h-full max-w-[1600px] z-[0] select-none opacity-20 dark:opacity-30 mix-blend-soft-light dark:mix-blend-screen transition-opacity duration-700"
-        aria-hidden="true"
-      >
-        <Image
-          src="/images/ambient/architectural-sunlight-caustic.png"
-          alt=""
-          fill
-          priority
-          loading="eager"
-          className="object-cover object-top"
-          sizes="100vw"
-        />
-      </div>
-
-      {/* Background Layer 2: 3D Chromatic Splash Ambient Atmosphere */}
-      <div
-        className="pointer-events-none absolute -right-28 top-12 w-[520px] sm:w-[750px] h-[520px] sm:h-[750px] z-[0] select-none opacity-30 dark:opacity-45 mix-blend-screen transition-opacity duration-700"
-        aria-hidden="true"
-      >
-        <Image
-          src="/images/ambient/hero-splash.webp"
-          alt=""
-          fill
-          className="object-contain"
-          sizes="(max-width: 768px) 520px, 750px"
-        />
-      </div>
-
-      {/* Background Layer 3: Vibrant Radial Atmospheric Auroras */}
+      <div aria-hidden="true" className="contact-atmosphere pointer-events-none absolute inset-0 mix-blend-screen opacity-30 dark:opacity-45" />
       <div className="pointer-events-none absolute top-1/6 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[500px] bg-gradient-to-tr from-accent/25 via-[#38BDF8]/20 to-[#EC4899]/15 blur-[140px] z-[0]" />
       <div className="pointer-events-none absolute bottom-1/4 -left-24 w-[500px] h-[500px] bg-accent/15 blur-[120px] z-[0]" />
 
@@ -292,7 +261,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                 Have a project<br className="hidden sm:inline" /> in mind<span className="text-accent">?</span>
               </h1>
               <p className="mt-6 font-display text-lg sm:text-xl text-text/85 font-normal leading-relaxed max-w-2xl">
-                Direct senior engineering partnership. Transparent fixed milestone pricing, weekly deployments, and zero agency bloat.
+                Tell us what you want to build. We’ll reply with the next steps and the questions we need to price the work.
               </p>
             </div>
 
@@ -345,7 +314,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                     <span className="font-mono-custom text-sm font-extrabold">IN</span>
                   </div>
                   <div>
-                    <h3 className="font-display text-base font-bold text-text">IncoreLab Atelier</h3>
+                    <h2 className="font-display text-base font-bold text-text">Incorelab Atelier</h2>
                     <span className="font-mono-custom text-[11px] text-muted">SOFTWARE ARCHITECTURE</span>
                   </div>
                 </div>
@@ -483,10 +452,10 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                   </div>
                   <div>
                     <span className="font-display text-sm font-semibold text-text block">
-                      Sub-400ms High Performance
+                      Mobile performance checks
                     </span>
                     <span className="font-body text-xs text-muted leading-relaxed">
-                      Blazing fast Next.js architectures optimized for conversion and Google Core Web Vitals.
+                      We check page load times, layout shifts and interactions before launch.
                     </span>
                   </div>
                 </div>
