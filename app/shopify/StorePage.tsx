@@ -82,6 +82,7 @@ export async function StorePage({ intent }: { intent: Intent }) {
           <Link className="studio-link mt-6" href={intent === "build" ? "/blog/shopify-store-cost" : "/blog/shopify-redesign-checklist"}>
             {intent === "build" ? "Compare store budgets" : "Mobile redesign checklist"} <ArrowUpRight size={18} />
           </Link>
+          <div><Link href="/shopify/free-shipping-calculator" className="studio-link mt-4">Free shipping calculator <ArrowUpRight size={18} /></Link></div>
         </div>
         <div>
           {questions.map(({ question, answer }, i) => (

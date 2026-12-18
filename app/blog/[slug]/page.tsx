@@ -41,7 +41,10 @@ export default async function Guide(props: Props) {
           <p className="mt-3 text-lg leading-relaxed text-muted">{text}</p>
         </section>
       ))}
-      <div className="mt-12"><Button variant="pill" withArrow href={guide.href}>{guide.action}</Button></div>
+      <div className="mt-12 flex flex-wrap items-center gap-6">
+        <Button variant="pill" withArrow href={guide.href}>{guide.action}</Button>
+        <Link className="studio-link" href="/shopify/free-shipping-calculator">Calculate free shipping ↗</Link>
+      </div>
     </article>
   );
 }

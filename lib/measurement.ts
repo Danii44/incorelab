@@ -2,7 +2,7 @@ import { origin } from "@/lib/site";
 
 const measurementId = "G-8EQBW9LCMJ";
 export const preferenceKey = "incorelab_measurement_v2";
-export const campaignPattern = /^shopify_(uae|us|uk)_(build|redesign|review)$/;
+export const campaignPattern = /^shopify_(uae|us|uk)_(build|redesign|review|shipping)$/;
 
 type EventName = "generate_lead" | "whatsapp_click" | "brief_copied" | "booking_request";
 

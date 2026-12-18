@@ -13,6 +13,7 @@ export default function Guides() {
     <Container size="fluid" className="pt-32 pb-24 sm:pt-40">
       <div className="studio-index mb-5">Incorelab / Field notes</div>
       <h1 className="studio-title">Store guides<span>.</span></h1>
+      <Link className="studio-link mt-6" href="/shopify/free-shipping-calculator">Calculate your free shipping threshold <ArrowUpRight size={18} /></Link>
       <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-6">
         {guides.map(({ slug, category, title, summary, image }, i) => (
           <Link className="group" href={"/blog/" + slug} key={slug}>

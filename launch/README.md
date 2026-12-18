@@ -28,7 +28,7 @@ Track store reviews separately. A free review request can be useful even if the 
 
 ## Measurement
 
-For the campaign suffix in search-ads.csv, use the final URL suffix field without a leading question mark. Only the offer and market encoded in utm_campaign reach the enquiry email. The supported pattern is shopify followed by uae, uk or us and then build, redesign or review, separated by underscores. The page can read its current campaign directly. Storage across the tab requires analytics approval.
+For the campaign suffix in search-ads.csv, use the final URL suffix field without a leading question mark. Only the offer and market encoded in utm_campaign reach the enquiry email. The supported pattern is shopify followed by uae, uk or us and then build, redesign, review or shipping, separated by underscores. The page can read its current campaign directly. Storage across the tab requires analytics approval.
 
 | GA4 event | Meaning | How to use it |
 | --- | --- | --- |

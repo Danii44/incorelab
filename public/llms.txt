@@ -4,6 +4,8 @@
 
 ## Shopify
 
+- [Free shipping calculator](https://www.incorelab.com/shopify/free-shipping-calculator) estimates a minimum basket value in USD, GBP or AED.
+
 - [New Shopify store](https://www.incorelab.com/shopify) covers theme design, collections, product pages and launch checks.
 - [Shopify redesign](https://www.incorelab.com/shopify/redesign) covers existing themes, mobile shopping and migration planning.
 - [Free store review](https://www.incorelab.com/shopify/review) is a manual review of public pages. Send a store URL and email address to request three to five observations. Never share login details.
