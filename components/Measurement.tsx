@@ -4,14 +4,24 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Script from "next/script";
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { campaign, containerId, hasMeasurement, preferenceKey, track } from "@/lib/measurement";
+
+const vercelAnalytics = process.env.NODE_ENV === "production" &&
+  process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview";
+const enabled = vercelAnalytics || hasMeasurement;
+
+function excludeQuery(event: BeforeSendEvent) {
+  const url = new URL(event.url, window.location.origin);
+  return { ...event, url: url.origin + url.pathname };
+}
 
 export function Measurement() {
   const path = usePathname();
   const [choice, setChoice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!hasMeasurement) return;
+    if (!enabled) return;
     function readChoice() {
       try { setChoice(localStorage.getItem(preferenceKey) || "ask"); }
       catch { setChoice("no"); }
@@ -23,7 +33,7 @@ export function Measurement() {
   }, []);
 
   useEffect(() => {
-    if (choice !== "yes") return;
+    if (!hasMeasurement || choice !== "yes") return;
     const tag = campaign();
     if (tag) {
       try { sessionStorage.setItem("incorelab_campaign", tag); } catch {}
@@ -47,9 +57,11 @@ export function Measurement() {
     } catch { setChoice("no"); }
   }
 
-  if (!hasMeasurement || choice === null || choice === "no") return null;
+  if (!enabled || choice === null || choice === "no") return null;
   if (choice === "yes") {
-    return <Script id="measurement-container" strategy="afterInteractive">{`
+    return <>
+      {vercelAnalytics && <Analytics beforeSend={excludeQuery} />}
+      {hasMeasurement && <Script id="measurement-container" strategy="afterInteractive">{`
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
       (function(){
@@ -58,11 +70,12 @@ export function Measurement() {
         tag.src = 'https://www.googletagmanager.com/gtm.js?id=${containerId}';
         document.head.appendChild(tag);
       })();
-    `}</Script>;
+      `}</Script>}
+    </>;
   }
   return (
     <aside aria-label="Analytics preferences" className="fixed bottom-4 left-4 right-4 z-[9999] rounded-2xl border border-border bg-surface p-5 text-sm shadow-xl sm:max-w-md">
-      <p>Allow analytics to measure visits and enquiries from our ads? <Link className="underline" href="/privacy">Privacy details</Link></p>
+      <p>Allow analytics to see which pages people visit{hasMeasurement ? " and which campaigns bring enquiries" : ""}? <Link className="underline" href="/privacy">Privacy details</Link></p>
       <div className="mt-3 flex gap-3">
         <button className="rounded-full border border-border min-h-11 px-5" onClick={() => choose("no")}>Decline</button>
         <button className="rounded-full border border-border min-h-11 px-5" onClick={() => choose("yes")}>Allow</button>
@@ -72,7 +85,7 @@ export function Measurement() {
 }
 
 export function MeasurementSettings() {
-  return hasMeasurement ? (
+  return enabled ? (
     <button className="studio-link" onClick={() => window.dispatchEvent(new Event("measurement-settings"))}>Analytics settings</button>
   ) : null;
 }

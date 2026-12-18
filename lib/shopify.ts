@@ -9,6 +9,7 @@ export const intents = {
 export type Intent = keyof typeof intents;
 
 const storeUrl = z.string().trim().max(500).transform((value, ctx) => {
+  if (!value) return "";
   try {
     const url = new URL(value.includes("://") ? value : "https://" + value);
     if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password &&
@@ -24,7 +25,7 @@ export const shopifySchema = z.object({
   intent: z.enum(["build", "redesign", "review"]),
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   email: z.string().trim().max(254).email("Please check your email address."),
-  store: z.union([z.literal(""), storeUrl]),
+  store: storeUrl,
   message: z.string().trim().max(1800),
   timing: z.string().trim().max(150),
   call: z.boolean(),

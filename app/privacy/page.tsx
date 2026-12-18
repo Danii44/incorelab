@@ -14,7 +14,8 @@ export default function PrivacyPage() {
       <h2 className="text-2xl font-semibold">WhatsApp and copied briefs</h2>
       <p>Copying a brief puts it on your clipboard. To send it, paste it into a conversation and send the message yourself. If you use WhatsApp, its own privacy terms also apply.</p>
       <h2 className="text-2xl font-semibold">Site preferences and measurement</h2>
-      <p>This site uses browser storage for preferences such as language and theme. When optional analytics is available, you can allow or decline it. If allowed, we load Google Tag Manager and can measure page visits, campaign labels, enquiry references and contact actions. We do not put the text of your brief into analytics events.</p>
+      <p>We store your language, theme and analytics choices in your browser. If you allow analytics, Vercel Web Analytics measures page visits. We remove query strings and fragments from the page URLs we send to Vercel.</p>
+      <p>If Google Tag Manager is configured, the same choice also covers campaign labels, enquiry references and contact actions. We keep the contents of your brief out of analytics events. You can change your choice below.</p>
       <MeasurementSettings />
       <h2 className="text-2xl font-semibold">Your information</h2>
       <p>For questions about a message or to request a copy, correction or deletion, email <a className="underline" href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>. Include your reference if you have one.</p>

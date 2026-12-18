@@ -118,7 +118,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
-  const [apiError, setApiError] = useState("");
+  const [manualBrief, setManualBrief] = useState("");
   const [briefCopied, setBriefCopied] = useState(false);
   const [copied, setCopied] = useState(false);
   const [dubaiTime, setDubaiTime] = useState("");
@@ -143,16 +143,12 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
     return () => clearInterval(interval);
   }, []);
 
-  const defaultBudgetText =
-    currency === "AED"
-      ? `${budgetTiers[1].aed} (~${budgetTiers[1].usd})`
-      : `${budgetTiers[1].usd} (~${budgetTiers[1].aed})`;
-
   const {
     register,
     handleSubmit,
     control,
     setValue,
+    subscribe,
     formState: { errors },
     reset,
   } = useForm<ContactFormData>({
@@ -161,13 +157,21 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
       name: "",
       email: "",
       company: "",
-      budget: defaultBudgetText,
+      budget: "Not decided",
       services: [serviceChoices[0].nameEn],
       message: "",
     },
   });
 
   const currentMessage = useWatch({ control, name: "message" });
+
+  useEffect(() => subscribe({
+    formState: { values: true },
+    callback: () => {
+      setBriefCopied(false);
+      setManualBrief("");
+    },
+  }), [subscribe]);
 
   const handleCopyEmail = async () => {
     try {
@@ -186,16 +190,17 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
     setValue("message", nextVal, { shouldValidate: true });
   };
 
-  const onSubmit = async (data: ContactFormData) => {
+  const onSubmit = async (data: ContactFormData, event?: React.BaseSyntheticEvent) => {
+    if (isSubmitting || event?.target.elements.namedItem("fax")?.value) return;
     setIsSubmitting(true);
-    setApiError("");
+    setManualBrief("");
+    setBriefCopied(false);
 
     try {
       if (!emailEnabled) {
         await navigator.clipboard.writeText(formatBrief(data));
         track("brief_copied", "contact");
         setBriefCopied(true);
-        setTimeout(() => setBriefCopied(false), 4000);
         return;
       }
 
@@ -215,9 +220,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
       setIsSubmitted(true);
       reset();
     } catch {
-      setApiError(emailEnabled
-        ? (isRTL ? "تعذر تأكيد الإرسال. حاول لاحقاً أو تواصل معنا عبر" : "We couldn't confirm submission. Try again or contact us on")
-        : (isRTL ? "تعذر النسخ. تواصل معنا عبر" : "Couldn't copy your brief. Contact us on"));
+      setManualBrief(formatBrief(data));
     } finally {
       setIsSubmitting(false);
     }
@@ -578,11 +581,12 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                   className="rounded-3xl border border-border/80 bg-surface/75 p-6 sm:p-10 lg:p-12 backdrop-blur-2xl shadow-xl flex flex-col gap-10 relative overflow-hidden"
                   noValidate
                 >
+                  <input name="fax" tabIndex={-1} autoComplete="off" hidden />
                   {!emailEnabled && (
                     <p className="text-sm text-text">
                       {isRTL
-                        ? "الإرسال بالبريد الإلكتروني غير متاح حالياً. انسخ تفاصيل مشروعك وأرسلها عبر "
-                        : "Email submissions are offline. Copy your brief below and paste it into "}
+                        ? "أكمل النموذج ثم انسخ التفاصيل وأرسلها عبر "
+                        : "Fill in your brief, then copy and send it on "}
                       <a className="text-accent underline" href={contactInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
                     </p>
                   )}
@@ -617,6 +621,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                               <button
                                 key={choice.id}
                                 type="button"
+                                aria-pressed={isSelected}
                                 onClick={() => {
                                   const current = field.value || [];
                                   if (isSelected) {
@@ -706,6 +711,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                               <button
                                 key={tier.id}
                                 type="button"
+                                aria-pressed={isSelected}
                                 onClick={() => field.onChange(fullVal)}
                                 className={`rounded-2xl p-5 text-left border transition-all duration-200 flex flex-col justify-between relative group/tier ${isSelected
                                     ? "border-accent bg-accent/15 shadow-md shadow-accent/10 ring-1 ring-accent"
@@ -749,6 +755,14 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                               </button>
                             );
                           })}
+                          <button
+                            type="button"
+                            aria-pressed={field.value === "Not decided"}
+                            onClick={() => field.onChange("Not decided")}
+                            className="sm:col-span-2 rounded-2xl border border-border p-4 text-sm aria-pressed:border-accent aria-pressed:bg-accent/10"
+                          >
+                            {isRTL ? "لم أحدد الميزانية بعد، أحتاج إلى تقدير" : "I’m not sure yet. I’d like an estimate."}
+                          </button>
                         </div>
                       )}
                     />
@@ -882,11 +896,24 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                     )}
                   </div>
 
-                  {apiError && (
-                    <p role="alert" className="text-sm text-text">
-                      {apiError}{" "}
-                      <a href={contactInfo.whatsappUrl} className="underline text-accent" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-                    </p>
+                  {(manualBrief || briefCopied) && (
+                    <div role="status" className="space-y-3 rounded-2xl border border-border bg-bg p-5 text-sm text-text">
+                      {manualBrief && (
+                        <>
+                          {emailEnabled && <p>{isRTL ? "تعذر تأكيد الإرسال بالبريد الإلكتروني." : "We couldn’t confirm email delivery."}</p>}
+                          <label className="block">
+                            {isRTL ? "انسخ التفاصيل والصقها في واتساب ثم اضغط إرسال." : "Copy this brief, paste it into WhatsApp and press Send."}
+                            <textarea readOnly rows={6} value={manualBrief} onFocus={event => event.target.select()}
+                              className="mt-3 block w-full rounded-xl border border-border bg-surface p-3" />
+                          </label>
+                        </>
+                      )}
+                      {briefCopied && <p>{isRTL ? "تم النسخ. الصق التفاصيل في واتساب واضغط إرسال." : "Copied. Paste your brief into WhatsApp and press Send."}</p>}
+                      <a className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-bg"
+                        href={contactInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle size={18} />{isRTL ? "افتح واتساب" : "Open WhatsApp"}
+                      </a>
+                    </div>
                   )}
 
                   <p className="text-sm text-muted">
@@ -899,12 +926,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
                           <ShieldCheck className="h-4 w-4 text-accent" />
                           <span>{c.assurance}</span>
                         </>
-                      ) : (
-                        <a href={contactInfo.whatsappUrl} className="inline-flex items-center gap-2 underline" target="_blank" rel="noopener noreferrer">
-                          <MessageCircle className="h-4 w-4 text-accent" />
-                          {isRTL ? "افتح واتساب" : "Open WhatsApp"}
-                        </a>
-                      )}
+                      ) : <span>{isRTL ? "لن يتم إرسال أي شيء تلقائياً." : "You choose when to send it."}</span>}
                     </div>
 
                     <Button

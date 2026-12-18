@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { contactInfo } from "@/data/navigation";
 
-export const origin = "https://" + contactInfo.domain;
+export const origin = "https://www." + contactInfo.domain;
 export const markets = ["United Arab Emirates", "United Kingdom", "United States", "Worldwide"];
 
 export function pageMeta(path: string, title: string, description: string, image = "/images/service-web.webp"): Metadata {

@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "scripts/**",
+    // Prebuilt libraries shipped with the standalone portfolio demos.
+    "public/project-demos/**/js/*.min.js",
+    "public/project-demos/**/js/{jquery,waypoints,fslightbox}.js",
   ]),
 ]);
 

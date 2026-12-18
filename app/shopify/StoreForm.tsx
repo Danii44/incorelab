@@ -38,6 +38,8 @@ export function StoreForm({ intent, enabled }: { intent: Intent; enabled: boolea
     }
     if (values.get("fax")) return;
     setBusy(true);
+    setCopied(false);
+    setDraft("");
     try {
       if (!enabled) {
         const brief = shopifyBrief(result.data);
@@ -60,7 +62,8 @@ export function StoreForm({ intent, enabled }: { intent: Intent; enabled: boolea
       if (call) track("booking_request", intent, id);
       setReference(id);
     } catch {
-      setError("We couldn’t confirm delivery. Your details are still here. Try again or contact us on WhatsApp.");
+      setDraft(shopifyBrief(result.data));
+      setError("We couldn’t confirm email delivery. You can send the same request on WhatsApp.");
     } finally { setBusy(false); }
   }
 
@@ -74,7 +77,7 @@ export function StoreForm({ intent, enabled }: { intent: Intent; enabled: boolea
 
   return (
     <form className="shop-form" onSubmit={submit} onChange={() => { setDraft(""); setError(""); }}>
-      {!enabled && <p>Copy your request, then send it on WhatsApp. Direct submissions are currently unavailable.</p>}
+      {!enabled && <p>Fill in your request, then copy it and send it to us on WhatsApp.</p>}
       <input type="text" name="fax" tabIndex={-1} autoComplete="off" hidden />
       <div className="shop-fields">
         <label>Your name<input name="name" autoComplete="name" required minLength={2} maxLength={120} /></label>
@@ -95,7 +98,7 @@ export function StoreForm({ intent, enabled }: { intent: Intent; enabled: boolea
         {busy ? "Preparing…" : enabled ? offers[intent].action : "Copy request"} <ArrowUpRight size={18} />
       </button>
       {draft && <div role="status">
-        <p>{copied ? "Copied. Paste your request into WhatsApp and press send." : "Select and copy this text, then paste it into WhatsApp."}</p>
+        <p>{copied ? "Copied. Paste your request into WhatsApp and press Send." : "Select and copy this text, then paste it into WhatsApp and press Send."}</p>
         {!copied && <textarea aria-label="Your request" readOnly rows={5} value={draft} onFocus={event => event.target.select()} />}
         <a className="studio-link" target="_blank" rel="noopener noreferrer" href={contactInfo.whatsappUrl}>Open WhatsApp ↗</a>
       </div>}

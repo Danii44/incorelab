@@ -4,16 +4,16 @@
 
 ## Shopify
 
-- [New Shopify store](https://incorelab.com/shopify) covers theme design, collections, product pages and launch checks.
-- [Shopify redesign](https://incorelab.com/shopify/redesign) covers existing themes, mobile shopping and migration planning.
-- [Free store review](https://incorelab.com/shopify/review) is a manual review of public pages. Send a store URL and email address to request three to five observations. Never share login details.
+- [New Shopify store](https://www.incorelab.com/shopify) covers theme design, collections, product pages and launch checks.
+- [Shopify redesign](https://www.incorelab.com/shopify/redesign) covers existing themes, mobile shopping and migration planning.
+- [Free store review](https://www.incorelab.com/shopify/review) is a manual review of public pages. Send a store URL and email address to request three to five observations. Never share login details.
 
 ## Studio
 
-- [Services](https://incorelab.com/services)
-- [Work and design demos](https://incorelab.com/work)
-- [About](https://incorelab.com/about)
-- [Project enquiries](https://incorelab.com/contact)
+- [Services](https://www.incorelab.com/services)
+- [Work and design demos](https://www.incorelab.com/work)
+- [About](https://www.incorelab.com/about)
+- [Project enquiries](https://www.incorelab.com/contact)
 - [Email](mailto:contact@incorelab.com)
 - [WhatsApp +971 58 874 1441](https://wa.me/971588741441)
 
@@ -23,17 +23,17 @@ Custom Shopify builds typically take 6 to 10 weeks and have an indicative range 
 
 ## Services
 
-- [Web development](https://incorelab.com/our-services/web-development) covers marketing websites, editable pages and site migrations.
-- [E-commerce](https://incorelab.com/our-services/e-commerce-websites) covers product catalogues, integration planning and test orders.
-- [Mobile development](https://incorelab.com/our-services/mobile-app-development) covers iOS and Android apps.
-- [3D and games](https://incorelab.com/services#game-development-webgl) covers browser experiences and interactive product models.
-- [Branding](https://incorelab.com/our-services/digital-branding) covers identity, typography and graphics.
-- [UI and UX](https://incorelab.com/our-services/ui-ux-design) covers prototypes, components and user flows.
-- [AI and automation](https://incorelab.com/our-services/artificial-intelligence) covers tools for handling requests and finding information.
-- [Growth and SEO](https://incorelab.com/services#growth-marketing) covers site audits, search and campaign measurement.
-- [Cloud and DevOps](https://incorelab.com/services#cloud-devops) covers hosting and deployment.
-- [Privacy](https://incorelab.com/privacy) explains how project details are handled.
+- [Web development](https://www.incorelab.com/our-services/web-development) covers marketing websites, editable pages and site migrations.
+- [E-commerce](https://www.incorelab.com/our-services/e-commerce-websites) covers product catalogues, integration planning and test orders.
+- [Mobile development](https://www.incorelab.com/our-services/mobile-app-development) covers iOS and Android apps.
+- [3D and games](https://www.incorelab.com/services#game-development-webgl) covers browser experiences and interactive product models.
+- [Branding](https://www.incorelab.com/our-services/digital-branding) covers identity, typography and graphics.
+- [UI and UX](https://www.incorelab.com/our-services/ui-ux-design) covers prototypes, components and user flows.
+- [AI and automation](https://www.incorelab.com/our-services/artificial-intelligence) covers tools for handling requests and finding information.
+- [Growth and SEO](https://www.incorelab.com/services#growth-marketing) covers site audits, search and campaign measurement.
+- [Cloud and DevOps](https://www.incorelab.com/services#cloud-devops) covers hosting and deployment.
+- [Privacy](https://www.incorelab.com/privacy) explains how project details are handled.
 
 ## Examples
 
-[Urban Noise](https://incorelab.com/work/urban-noise) is an original design demo. It illustrates a storefront, with no live transactions or merchant results implied.
+[Urban Noise](https://www.incorelab.com/work/urban-noise) is an original design demo. It illustrates a storefront, with no live transactions or merchant results implied.

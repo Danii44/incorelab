@@ -15,11 +15,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    const preview = process.env.CONTEXT && process.env.CONTEXT !== "production";
     return [{
       source: "/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-      ...(!preview && { has: [{ type: "host" as const, value: ".*\\.netlify\\.app" }] }),
+      has: [{ type: "host" as const, value: ".*\\.vercel\\.app" }],
     }];
   },
   images: {
