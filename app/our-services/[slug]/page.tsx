@@ -27,6 +27,8 @@ export async function generateMetadata(props: Props) {
 export default async function Offering(props: Props) {
   const { item, group, path } = await getOffering(props);
   const commerce = group.id === "ecommerce-engineering";
+  const security = group.id === "cyber-security";
+  const contact = security ? "/contact?service=cyber-security" : "/contact";
   return (
     <Container size="fluid" className="pt-32 pb-24 sm:pt-40">
       <ServiceSchema path={path} name={item.name} description={item.summary} />
@@ -38,8 +40,8 @@ export default async function Offering(props: Props) {
           <h1 className="studio-title">{item.name}<span>.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{item.summary}</p>
           <div className="flex flex-wrap items-center gap-5 mt-8">
-            <Button href={commerce ? "/shopify" : "/contact"} variant="pill" withArrow>
-              {commerce ? "Plan a Shopify store" : "Discuss a project"}
+            <Button href={commerce ? "/shopify" : contact} variant="pill" withArrow>
+              {commerce ? "Plan a Shopify store" : security ? "Request a security review" : "Discuss a project"}
             </Button>
             {commerce && <Link className="studio-link" href="/shopify/review">Free store review</Link>}
           </div>
@@ -60,7 +62,7 @@ export default async function Offering(props: Props) {
       <section className="mt-20 border-t border-border pt-10 grid gap-8 lg:grid-cols-[2fr_3fr]">
         <div>
           <h2 className="font-display text-4xl font-semibold tracking-tight">Before we start<span className="text-accent">.</span></h2>
-          <Link className="studio-link mt-6" href={"/work/" + item.example.slug}>{item.example.label} ↗</Link>
+          {item.example && <Link className="studio-link mt-6" href={"/work/" + item.example.slug}>{item.example.label} ↗</Link>}
         </div>
         <div className="space-y-8">
           {item.questions.map(({ question, answer }) => (
@@ -69,7 +71,7 @@ export default async function Offering(props: Props) {
               <p className="mt-2 max-w-prose leading-relaxed text-muted">{answer}</p>
             </div>
           ))}
-          <Link className="studio-link" href="/contact">Ask about your project ↗</Link>
+          <Link className="studio-link" href={contact}>{security ? "Request a security review" : "Ask about your project"} ↗</Link>
         </div>
       </section>
     </Container>

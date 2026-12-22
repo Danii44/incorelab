@@ -101,6 +101,7 @@ const serviceChoices: ServiceChoice[] = [
   { id: "ai", nameEn: "Applied AI & Automation", nameAr: "حلول الذكاء الاصطناعي", category: "AI", icon: Cpu, badge: "High Demand" },
   { id: "growth", nameEn: "Technical SEO & Growth", nameAr: "تحسين محركات البحث والنمو", category: "GROWTH", icon: TrendingUp },
   { id: "cloud", nameEn: "Cloud & DevOps Hosting", nameAr: "الاستضافة السحابية", category: "CLOUD", icon: Cloud },
+  { id: "cyber-security", nameEn: "Cyber Security", nameAr: "الأمن السيبراني", category: "SECURITY", icon: ShieldCheck },
 ];
 
 const quickPromptSuggestions = [
@@ -110,7 +111,7 @@ const quickPromptSuggestions = [
   "React Native mobile app for iOS and Android",
 ];
 
-export default function ContactPage({ emailEnabled }: { emailEnabled: boolean }) {
+export default function ContactPage({ emailEnabled, initialService }: { emailEnabled: boolean; initialService?: string }) {
   const { t, currency, isRTL } = useLocale();
   const c = t.contact;
 
@@ -157,7 +158,7 @@ export default function ContactPage({ emailEnabled }: { emailEnabled: boolean })
       email: "",
       company: "",
       budget: "Not decided",
-      services: [serviceChoices[0].nameEn],
+      services: [serviceChoices.find(service => service.id === initialService)?.nameEn ?? serviceChoices[0].nameEn],
       message: "",
     },
   });

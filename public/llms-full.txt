@@ -27,6 +27,7 @@ Custom Shopify builds typically take 6 to 10 weeks and have an indicative range 
 
 ## Services
 
+- [Cyber Security](https://www.incorelab.com/our-services/cyber-security) covers staff access, two-step sign-in, software updates and backup restore checks.
 - [WordPress](https://www.incorelab.com/our-services/wordpress-development) covers editable blocks, theme redesigns and migrations.
 - [AI chatbots](https://www.incorelab.com/our-services/ai-chatbot-development) covers product questions, sources and support handoffs.
 - [Web development](https://www.incorelab.com/our-services/web-development) covers marketing websites, editable pages and site migrations.

@@ -11,7 +11,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { Check, Layers } from "lucide-react";
 
 export const metadata = pageMeta("/services", "Services & Capabilities | What We Build",
-  "Our services include Next.js web development, custom Shopify stores, React Native mobile apps, 3D WebGL, branding, AI automation, growth marketing, and cloud hosting.");
+  "Explore website and app development, Shopify, 3D design, branding, automation, marketing, cloud hosting and cyber security for websites and stores.");
 
 export default function ServicesPage() {
   return (
@@ -31,8 +31,9 @@ export default function ServicesPage() {
                 Services<span className="text-accent">.</span>
               </h1>
               <p className="mt-4 max-w-2xl font-display text-xl text-muted font-normal">
-                Eight services backed by experienced engineers, clear deliverables, and fixed timelines.
+                From a first storefront to an app your team uses every day, see what we build and how we look after it.
               </p>
+              <Link className="studio-link mt-5" href="#cyber-security">Jump to Cyber Security ↓</Link>
             </div>
             <Button href="/contact" variant="pill" size="lg" withArrow>
               Start a Project
@@ -84,7 +85,9 @@ export default function ServicesPage() {
                     {service.id === "ecommerce-engineering" ? (
                       <Button href="/shopify" variant="pill" size="md" withArrow>Shopify stores</Button>
                     ) : (
-                      <Button href="/contact" variant="pill" size="md" withArrow>Book {service.title}</Button>
+                      <Button href={service.id === "cyber-security" ? "/contact?service=cyber-security" : "/contact"} variant="pill" size="md" withArrow>
+                        {service.id === "cyber-security" ? "Request a security review" : `Book ${service.title}`}
+                      </Button>
                     )}
                     {offerings.filter(item => item.group === service.id).map(item => (
                       <Link className="studio-link" key={item.slug} href={`/our-services/${item.slug}`}>{item.name}</Link>

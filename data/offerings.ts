@@ -153,4 +153,20 @@ export const offerings = [
       ["Test the handoff", "Try an out-of-stock product, an unclear request and a refund dispute. Check the message that reaches your team in each case."],
     ],
   },
+  {
+    slug: "cyber-security", group: "cyber-security", name: "Cyber Security",
+    summary: "We check who can access your website or store, help staff set up two-step sign-in, review updates and test what you can recover from a backup.",
+    example: null,
+    questions: [
+      { question: "What would you check on a Shopify store?", answer: "Say a designer finished a theme last month. We check their collaborator access with the store owner. If the work is done, the owner can remove access while the fulfilment team keeps the permissions it needs to ship orders." },
+      { question: "Do you need my password?", answer: "No. Tell us your platform and what you want checked. We can start with a screen share. If we need access later, we’ll agree on a separate, limited account. Keep passwords, sign-in codes and recovery codes private." },
+      { question: "Will a restore affect my live site?", answer: "We only test a restore in a separate environment you approve. Coverage depends on your platform and backup provider. If we can’t run an isolated restore, we’ll mark it as untested and explain why." },
+      { question: "What’s outside this review?", answer: "This covers account settings, software maintenance and backup checks. It doesn’t include penetration testing, incident response or compliance certification." },
+    ],
+    steps: [
+      ["Agree on access", "We list staff and contractors with you, check their roles and confirm who still needs access. You approve changes before we make them."],
+      ["Check sign-in and updates", "We help staff set up two-step sign-in on their own devices. We agree which updates to install and check key pages and forms afterwards."],
+      ["Try a restore", "We test an agreed backup on a separate copy where supported. You get the results, a list of changes and any work still open."],
+    ],
+  },
 ];

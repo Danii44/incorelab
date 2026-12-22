@@ -40,6 +40,10 @@ const diagrams: Record<string, ReactNode> = {
     <path d="M33 49h-8a13 13 0 0 1 0-26 21 21 0 0 1 41-1 14 14 0 1 1 5 27h-8" />
     <path className="lift" d="M48 60V29m-11 11 11-11 11 11" />
   </>,
+  "cyber-security": <>
+    <path d="M48 6 70 15v16q0 20-22 31Q26 51 26 31V15Z" />
+    <path className="trace" pathLength="1" d="m37 33 8 8 14-16" />
+  </>,
 };
 
 export function ServiceMotion({ id }: { id: string }) {

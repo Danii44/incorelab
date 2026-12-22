@@ -19,6 +19,7 @@ const summaries: Record<string, [string, string]> = {
   "ai-automation": ["AI", "We connect AI tools to your existing software to handle repetitive work like sorting requests and searching internal documents."],
   "growth-marketing": ["SEO", "We review how people find your site, which pages bring in leads and where visitors drop off. Then we fix the issues and measure the results."],
   "cloud-devops": ["Cloud", "We set up hosting, automated deployments and monitoring so your team can release updates and spot problems early."],
+  "cyber-security": ["Security", "We check staff access, set up two-step sign-in, review software updates and test a backup without touching the live site."],
 };
 
 function SubServices({ service }: { service: ServiceItem }) {
@@ -125,7 +126,7 @@ export function ServicesSection() {
                       {service.id === "ecommerce-engineering" && (
                         <Link className="studio-link text-ink-accent" href="/shopify">Shopify stores <ArrowUpRight size={18} /></Link>
                       )}
-                      <Link className="studio-link" href={`/services#${service.id}`}>View service details <ArrowUpRight size={18} /></Link>
+                      <Link className="studio-link" href={service.id === "cyber-security" ? "/our-services/cyber-security" : `/services#${service.id}`}>View service details <ArrowUpRight size={18} /></Link>
                     </div>
                   </div>
                 </div>
